@@ -2,7 +2,7 @@ using System;
 
 namespace FlockingBackend
 {
-    public class Bird
+    public abstract class Bird
     {
     }
 }
