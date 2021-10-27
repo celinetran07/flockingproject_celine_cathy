@@ -7,7 +7,7 @@ namespace FlockingBackend
     ///This class is used to represent a single sparrow. 
     ///This class is just a starting point. Complete the TODO sections
     ///</summary>
-    public class Sparrow
+    public class Sparrow: Bird
     {
         //TODO: Add the constructor, properties and fields as specified in the instructions document.
 
@@ -16,7 +16,7 @@ namespace FlockingBackend
         {
             get 
             {
-                return (float)Math.Atan2(this.velocity.Y, this.velocity.X); 
+                return (float)Math.Atan2(this.Velocity.Vy, this.Velocity.Vx); 
             }
         }
 
@@ -59,21 +59,21 @@ namespace FlockingBackend
        private void AppearOnOppositeSide()
        {
     
-           if (this.Position.X > World.Width)
+           if (this.Position.Vx > World.Width)
             {
-                this.Position = new Vector2(0, this.Position.Y);
+                this.Position = new Vector2(0, this.Position.Vy);
             }
-            else if(this.Position.X < 0)
+            else if(this.Position.Vx < 0)
             {
-                 this.Position = new Vector2(World.Width, this.Position.Y);
+                 this.Position = new Vector2(World.Width, this.Position.Vy);
             }
-            if (this.Position.Y > World.Height)
+            if (this.Position.Vy > World.Height)
             {
-                this.Position = new Vector2(this.Position.X, 0);
+                this.Position = new Vector2(this.Position.Vx, 0);
             }
-            else if(this.position.Y < 0)
+            else if(this.Position.Vy < 0)
             {
-                this.Position= new Vector2(this.Position.X, World.Height);
+                this.Position= new Vector2(this.Position.Vx, World.Height);
             }
        }
     }
