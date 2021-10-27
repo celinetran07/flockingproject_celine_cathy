@@ -1,0 +1,15 @@
+using System;
+using System.Collections.Generic ;
+
+namespace FlockingBackend
+{
+    //This delegate will be used to raise the event to calculate the movement vector for each sparrow/the raven
+    public delegate void CalculateMoveVector(List<Sparrow> sparrowlist);
+
+    //This delegate will raise the event required to move the sparrows/raven.
+    public delegate void MoveBird();
+
+    //This will be used to raise the event required to calculate the vector amount to steer to flee the chasing raven.
+    public delegate void CalculateRavenAvoidance(Raven raven);
+
+}
