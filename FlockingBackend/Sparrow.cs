@@ -5,12 +5,20 @@ namespace FlockingBackend
 {
     ///<summary>
     ///This class is used to represent a single sparrow. 
-    ///This class is just a starting point. Complete the TODO sections
     ///</summary>
     public class Sparrow: Bird
     {
-        //TODO: Add the constructor, properties and fields as specified in the instructions document.
+        //The constructor, properties and fields as specified in the instructions document.
+        public Sparrow():base()
+        {
+        }
 
+        public Sparrow(int positionVx, int positionVy, int velocityVx, int velocityVy)
+        :base(positionVx,positionVy,velocityVx,velocityVy)
+        {
+
+        }
+       
         ///<value> Property <c>Rotation</c> to rotate the Sparrow to face the direction it is moving toward.</value>
         public float Rotation
         {
@@ -27,15 +35,17 @@ namespace FlockingBackend
         {
             //TODO: 
         }
+
         ///<summary>
         ///This method is an event handler to calculate and set amountToSteer vector using the flocking algorithm rules
         ///</summary>
         ///<param name="sparrows">List of sparrows</param>
-        public void CalculateBehaviour(List<Sparrow> sparrows) 
+        public override void CalculateBehaviour(List<Sparrow> sparrows) 
         {
             //TODO: Set the amountToSteer vector with the vectors returned by 
             //Cohesion, Alignment, Avoidance methods
         }
+        
         ///<summary>
         ///This method is an event handler to calculate and update amountToSteer vector with the amount to steer to flee a chasing raven
         ///</summary>
