@@ -72,5 +72,26 @@ namespace FlockingBackend
                 this.Position= new Vector2(this.Position.Vx, World.Height);
             }
         }
+
+        ///<summary>
+        ///This method is the event handler which applies the amountToSteer calculated.
+        ///It updates Velocity by adding the amountToSteer to it, updates position by adding velocity to it.
+        ///Also, it should make sure the sparrow doesn't fly "outside" the edge by calling AppearOnOppositeSide method
+        ///</summary>
+        public void Move(){
+            //Update Velocity by adding the amountToSteer to it
+            float velocityVx=amountToSteer.Vx + Velocity.Vx;
+            float velocityVy=amountToSteer.Vy + Velocity.Vy;
+            this.Velocity=new Vector2(velocityVx,velocityVy);
+
+            //Update Velocity by adding the amountToSteer to it
+            float positionVx=Position.Vx + Velocity.Vx;
+            float positionVy=Position.Vy + Velocity.Vy;
+            this.Position = new Vector2(positionVx, positionVy);
+
+            AppearOnOppositeSide();
+            
+        }
+
     }
 }
