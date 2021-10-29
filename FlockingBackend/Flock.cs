@@ -10,10 +10,25 @@ namespace FlockingBackend
     public class Flock
     {
         //TODO: Add the events. See instructions for details
+        //raised to calculate the vector amount to steer for each sparrow or raven.
+        public event CalculateMoveVector CalcMovementEvent;
+
+        //raised to calculate the amount to steer to flee the raven.
+        public event CalculateRavenAvoidance CalcRavenFleeEvent;
+
+        //raised to move the sparrows/raven.
+        public event MoveBird MoveEvent;
 
         //TODO: Add a Subscribe method that takes as input a CalculateMoveVector delegate instance, 
         //a MoveBird delegate instance and an optional CalculateRavenAvoidance delegate instance and
-        // subscribes them to the corresponding events
+        // subscribes them to the corresponding events     
+        public void Subscribe(CalculateMoveVector calcMovEvent,MoveBird moveEvent, CalculateRavenAvoidance calcRavenFleeEvent){
+            CalcMovementEvent+=calcMovEvent;
+            MoveEvent+=moveEvent;
+            if(calcRavenFleeEvent!=null){
+            CalcRavenFleeEvent+=calcRavenFleeEvent;
+            }
+        }
 
         ///<summary>
         ///This method raises the calculate and move events
@@ -23,6 +38,10 @@ namespace FlockingBackend
         public void RaiseMoveEvents(List<Sparrow> sparrows, Raven raven)
         {
             //TODO
+            CalcMovementEvent?.Invoke(sparrows);
+            MoveEvent?.Invoke();
+            CalcRavenFleeEvent?.Invoke(raven);
+
         }
 
         
