@@ -6,7 +6,7 @@ namespace FlockingBackend
     public abstract class Bird
     {
         //float getter 
-        public float Rotation{get;}
+        public abstract float Rotation{get;}
 
         //defined Vector2 as a struct, so you cannot change the values of its properties, so if you want to change the Vx coordinate of Position, you should set it to a new Vector2.
         
@@ -54,7 +54,7 @@ namespace FlockingBackend
         ///<summary>
         ///This method makes the sparrow appear on the opposite edge if it flies outside the edge of the screen
         ///</summary>
-        public void AppearOnOppositeSide(){
+        protected void AppearOnOppositeSide(){
              if (this.Position.Vx > World.Width)
             {
                 this.Position = new Vector2(0, this.Position.Vy);
