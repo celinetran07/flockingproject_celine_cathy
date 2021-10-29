@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-
+using System.Linq;
 namespace FlockingBackend
 {
     ///<summary>
@@ -67,18 +67,32 @@ namespace FlockingBackend
         /// velocity to align itself with the nearby sparrows.
         ///</summary>
         private Vector2 Alignment (List<Sparrow> sparrows){
-        /*1.First, you need to calculate the average velocity of the sparrows near this Sparrow.
-            To do so, you need to find all the Sparrows that are within this sparrow’s neighbour radius
-            (use the World class’s NeighbourRadius property). */
-            List<Sparrow> sparrowsCopy = new List<Sparrow>();
+            Vector2 sumVelocity = new Vector2();
+            int count =0;
             foreach(var sparrow in sparrows){
-                if (sparrow.Position.Vx <= World.NeighbourRadius){
-                    sparrowsCopy.Add(sparrow);
+                     //Check if the squared distance is less than the squared neighbour radius
+                    if (Vector2.DistanceSquared(this.Position,sparrow.Position) < World.NeighbourRadius){
+                        //Check if the sparrow in the list is not equal to this sparrow object (itself)
+                        if(this.Position.Vx!=sparrow.Position.Vx && this.Position.Vy!=sparrow.Position.Vy){
+                            //add sparrow’s velocity to the result vector.
+                            sumVelocity+=sparrow.Velocity;
+                            count++;
+                    }
                 }
             }
 
-            //2.For each sparrow in the list, use Vector2.DistanceSquared method calculate the squared distance between this Sparrow’s position and each Sparrow in the list. 
+            Vector2 countVector = new Vector2(count,count);
+
+            // Then, calculate the average velocity.
+            Vector2 averageVelocity = sumVelocity / countVector;
         }
+
+        /*4.Normalize the average velocity vector you just calculated. Then multiply by the MaxSpeed (Use the static field in World class).
+            This is because we want the sparrows to have the same magnitude.
+        5.	Finally, we need set the sparrow to align its velocity to the neighbouring sparrows. 
+            To do so, subtract this sparrow’s velocity from the calculated average and normalize again.
+        6.	Return the result vector.
+        */
 
 
 
