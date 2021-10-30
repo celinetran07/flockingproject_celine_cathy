@@ -13,7 +13,7 @@ namespace FlockingSimulation{
     ///This class is responsible for displaying all the sparrows
     ///</summary>
     public class SparrowFlockSprite:DrawableGameComponent{
-	    //to render
+	    private int originOfRotation=10;
         private SpriteBatch spriteBatch;
         private Texture2D sparrowTexture;
         private Game1 game;
@@ -71,7 +71,8 @@ namespace FlockingSimulation{
         { 
             spriteBatch.Begin();
              foreach(var sparrow in sparrowListObj){
-            spriteBatch.Draw(sparrowTexture, new Microsoft.Xna.Framework.Vector2(sparrow.Position.Vx, sparrow.Position.Vy), null, Color.White);
+            //spriteBatch.Draw(sparrowTexture, new Microsoft.Xna.Framework.Vector2(sparrow.Position.Vx, sparrow.Position.Vy), null, Color.White, sparrow.Rotation, new Microsoft.Xna.Framework.Vector2(sparrow.Velocity.Vx,sparrow.Velocity.Vy), 1, SpriteEffects.None, 0f);
+            spriteBatch.Draw(sparrowTexture, new Microsoft.Xna.Framework.Vector2(sparrow.Position.Vx, sparrow.Position.Vy), null, Color.White, sparrow.Rotation, new Microsoft.Xna.Framework.Vector2(originOfRotation,originOfRotation), 1, SpriteEffects.None, 0f);
             }
             spriteBatch.End();
 
