@@ -14,7 +14,6 @@ namespace FlockingSimulation{
     ///</summary>
     public class SparrowFlockSprite:DrawableGameComponent{
 	    //to render
-        private Sparrow sparrow;
         private SpriteBatch spriteBatch;
         private Texture2D sparrowTexture;
         private Game1 game;
@@ -71,7 +70,9 @@ namespace FlockingSimulation{
         public override void Draw(GameTime gameTime)
         { 
             spriteBatch.Begin();
-            spriteBatch.Draw(sparrowTexture, new Microsoft.Xna.Framework.Vector2(0, 0),Color.White);;
+             foreach(var sparrow in sparrowListObj){
+            spriteBatch.Draw(sparrowTexture, new Microsoft.Xna.Framework.Vector2(sparrow.Position.Vx, sparrow.Position.Vy), null, Color.White);
+            }
             spriteBatch.End();
 
             // TODO: Add your drawing code here  
