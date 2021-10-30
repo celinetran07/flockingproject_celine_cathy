@@ -47,8 +47,8 @@ namespace FlockingBackend
         {
             //TODO: Set the amountToSteer vector with the vectors returned by 
             //Cohesion, Alignment, Avoidance methods
-            
-            //base.amountToSteer += Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
+
+            base.amountToSteer += Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
         }
 
         ///<summary>
@@ -59,8 +59,52 @@ namespace FlockingBackend
         public void CalculateRavenAvoidance(Raven raven)
         {
              //TODO: Add the vector returned by FleeRaven to the amountToSteer vector.
-            //base.amountToSteer += FleeRaven(raven);
+             base.amountToSteer += FleeRaven(raven);
         }
 
+        ///<summary>
+        /// The idea of alignment is for every sparrow to align its velocity to the average of the sparrows near it.
+        /// This method takes as input a sparrow list and calculates for this Sparrow, how much it should adjust its
+        /// velocity to align itself with the nearby sparrows.
+        ///</summary>
+        private Vector2 Alignment (List<Sparrow> sparrows){
+            Vector2 sumVelocity = new Vector2();
+            int count =0;
+            foreach(var sparrow in sparrows){
+                     //Check if the squared distance is less than the squared neighbour radius
+                    if (Vector2.DistanceSquared(this.Position,sparrow.Position) < World.NeighbourRadius){
+                        //Check if the sparrow in the list is not equal to this sparrow object (itself)
+                        if(this.Position.Vx!=sparrow.Position.Vx && this.Position.Vy!=sparrow.Position.Vy){
+                            //add sparrow’s velocity to the result vector.
+                            sumVelocity+=sparrow.Velocity;
+                            count++;
+                    }
+                }
+            }
+
+            Vector2 countVector = new Vector2(count,count);
+
+            // Then, calculate the average velocity.
+            Vector2 averageVelocity = sumVelocity / countVector;
+        }
+
+        /*4.Normalize the average velocity vector you just calculated. Then multiply by the MaxSpeed (Use the static field in World class).
+            This is because we want the sparrows to have the same magnitude.
+        5.	Finally, we need set the sparrow to align its velocity to the neighbouring sparrows. 
+            To do so, subtract this sparrow’s velocity from the calculated average and normalize again.
+        6.	Return the result vector.
+        */
+
+
+
+        private Vector2 Cohesion (List<Sparrow> sparrows){
+
+        }
+        private Vector2 Avoidance (List<Sparrow> sparrows){
+
+        }
+        private Vector2 FleeRaven(Raven raven);
+        
+        //inherits the AppearOnOppositeSide method 
     }
 }
