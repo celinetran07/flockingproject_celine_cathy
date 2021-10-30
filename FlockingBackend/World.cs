@@ -47,11 +47,16 @@ namespace FlockingBackend
             Random rnd = new Random();
             flockObj=new Flock();
 
-            int randVx=rnd.Next(0, Width);
-            int randVy=rnd.Next(0, Height);
+            //int randVx=rnd.Next(0, Width);
+            //int randVy=rnd.Next(0, Height);
 
             //The list should be populated with Sparrows at random positions on the screen
-            //SparrowListObj=new Sparrow(randVx,randVy);
+            SparrowListObj=new List<Sparrow>();
+            for(int i=0; i<InitialCount; i++){
+                Sparrow sparrow=new Sparrow();
+                SparrowListObj.Add(sparrow);
+            }
+            
             //Each Sparrow in the list must also subscribe to the Flock by calling the Flock’s Subscribe method with the 3 event handler methods of the Sparrow class
             
             //Subscribe it to the Flock via the Flock object’s subscribe method and pass the 2 event handler methods to the subscribe method
