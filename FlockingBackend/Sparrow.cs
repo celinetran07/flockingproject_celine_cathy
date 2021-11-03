@@ -19,7 +19,8 @@ namespace FlockingBackend
 
         }
        
-        ///<value> Property <c>Rotation</c> to rotate the Sparrow to face the direction it is moving toward.</value>
+        ///<value> Property <c>Rotation</c> to rotate the Sparrow to face the direction it is moving toward.
+        ///</value>
         public override float Rotation
         {
             get 
