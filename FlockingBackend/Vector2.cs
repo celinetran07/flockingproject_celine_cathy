@@ -28,16 +28,16 @@ namespace FlockingBackend
         y = a.Vy + a.Vy;
         return new Vector2(x,y); 
     }
-     public static Vector2 operator /(Vector2 a, Vector2 b){
+     public static Vector2 operator /(Vector2 a, float b){
         float x,y;
-        x = a.Vx / b.Vx;
-        y = a.Vy / a.Vy;
+        x = a.Vx / b;
+        y = a.Vy / b;
         return new Vector2(x,y); 
     }
-     public static Vector2 operator *(Vector2 a, Vector2 b){
+     public static Vector2 operator *(Vector2 a, float b){
         float x,y;
-        x = a.Vx * b.Vx;
-        y = a.Vy * a.Vy;
+        x = a.Vx * b;
+        y = a.Vy * b;
         return new Vector2(x,y); 
     }
         /**
