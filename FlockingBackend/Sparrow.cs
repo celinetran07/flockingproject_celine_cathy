@@ -81,12 +81,14 @@ namespace FlockingBackend
                     }
                 }
             }
-
-            Vector2 countVector = new Vector2(count,count);
-
             // Then, calculate the average velocity.
-            Vector2 averageVelocity = sumVelocity / countVector;
+            Vector2 averageVelocity = sumVelocity / count;
+						//normalize the average velocity
+						averageVelocity = Vector2.NormalizeVector(averageVelocity)*World.MaxSpeed;
+						Vector2 alignedVelocity = this.Velocity-averageVelocity;
+						return alignedVelocity;
         }
+
 
         /*4.Normalize the average velocity vector you just calculated. Then multiply by the MaxSpeed (Use the static field in World class).
             This is because we want the sparrows to have the same magnitude.
