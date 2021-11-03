@@ -40,7 +40,7 @@ namespace FlockingBackend
             //TODO: Set the amountToSteer vector with the vectors returned by 
             //Cohesion, Alignment, Avoidance methods
 
-            //base.amountToSteer += Alignment(sparrows);
+            base.amountToSteer += Alignment(sparrows);
         }
 
         ///<summary>
@@ -61,12 +61,17 @@ namespace FlockingBackend
         /// This method takes as input a sparrow list and calculates for this Sparrow, how much it should adjust its
         /// velocity to align itself with the nearby sparrows.
         ///</summary>
+        ///<summary>
+        /// The idea of alignment is for every sparrow to align its velocity to the average of the sparrows near it.
+        /// This method takes as input a sparrow list and calculates for this Sparrow, how much it should adjust its
+        /// velocity to align itself with the nearby sparrows.
+        ///</summary>
         private Vector2 Alignment (List<Sparrow> sparrows){
-            Vector2 sumVelocity = new Vector2();
+            Vector2 sumVelocity = new Vector2(0,0);
             int count = 0;
-            foreach(var sparrow in sparrows){
+            foreach(Sparrow sparrow in sparrows){
                      //Check if the squared distance is less than the squared neighbour radius
-                    if (Vector2.DistanceSquared(this.Position,sparrow.Position) < World.NeighbourRadius){
+                    if (Vector2.DistanceSquared(this.Position,sparrow.Position) < Math.Pow(World.NeighbourRadius,2)){
                         //Check if the sparrow in the list is not equal to this sparrow object (itself)
                         if(this.Position.Vx!=sparrow.Position.Vx && this.Position.Vy!=sparrow.Position.Vy){
                             //add sparrow’s velocity to the result vector.
@@ -75,6 +80,7 @@ namespace FlockingBackend
                     }
                 }
             }
+            if(count!=0){
             // Then, calculate the average velocity.
             Vector2 averageVelocity = sumVelocity / count;
 						//normalize the average velocity and multiply by maxspeed
@@ -84,8 +90,11 @@ namespace FlockingBackend
 						alignedVelocity = Vector2.NormalizeVector(alignedVelocity);
 						//Return the result vector.
 						return alignedVelocity;
+            }
+            else{
+                return sumVelocity;
+            }
         }
-
 
 				///<summary>
         /// Cohesion is similar to alignment except here every sparrows adjusts its position to match the average
@@ -96,7 +105,7 @@ namespace FlockingBackend
 					//sum position  of all sparrows near this Sparrow.
 						Vector2 sumPosition = new Vector2();
             int count =0;
-            foreach(var sparrow in sparrows){
+            foreach(Sparrow sparrow in sparrows){
                      //Check if the squared distance is less than the squared neighbour radius
                     if (Vector2.DistanceSquared(this.Position,sparrow.Position) < World.NeighbourRadius){
                         //Check if the sparrow in the list is not equal to this sparrow object (itself)
@@ -133,7 +142,7 @@ namespace FlockingBackend
 					Vector2 differencePosition = new Vector2();
 					Vector2 resultVector = new Vector2();
 					int count = 0;
-					foreach(var sparrow in sparrows){
+					foreach(Sparrow sparrow in sparrows){
                      //Check if the squared distance is less than the squared neighbour radius
                     if (Vector2.DistanceSquared(this.Position,sparrow.Position) < World.AvoidanceRadius){
                         //Check if the sparrow in the list is not equal to this sparrow object (itself)
