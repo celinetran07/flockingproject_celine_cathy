@@ -22,7 +22,7 @@ namespace FlockingBackend
         //TODO: Add a Subscribe method that takes as input a CalculateMoveVector delegate instance, 
         //a MoveBird delegate instance and an optional CalculateRavenAvoidance delegate instance and
         // subscribes them to the corresponding events     
-        public void Subscribe(CalculateMoveVector calcMovEvent,MoveBird moveEvent, CalculateRavenAvoidance calcRavenFleeEvent){
+        public void Subscribe(CalculateMoveVector calcMovEvent,MoveBird moveEvent, CalculateRavenAvoidance calcRavenFleeEvent=null){
             CalcMovementEvent+=calcMovEvent;
             MoveEvent+=moveEvent;
             if(calcRavenFleeEvent!=null){

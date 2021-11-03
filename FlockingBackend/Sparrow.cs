@@ -29,14 +29,6 @@ namespace FlockingBackend
             }
         }
 
-        ///<summary>
-        ///This method is an event handler that updates the velocity and position of a sparrow.
-        ///</summary>
-        public void Move()
-        {
-            //TODO: 
-        }
-
 
         ///<summary>
         ///This method is an event handler to calculate and set amountToSteer vector using the flocking algorithm rules
@@ -48,18 +40,20 @@ namespace FlockingBackend
             //TODO: Set the amountToSteer vector with the vectors returned by 
             //Cohesion, Alignment, Avoidance methods
 
-            base.amountToSteer += Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
+            base.amountToSteer += Alignment(sparrows);
         }
 
         ///<summary>
-        ///This method is an event handler to calculate and update amountToSteer vector with the amount to steer to flee a chasing raven
-        ///This method adds the vector returned by the FleeRaven helper method to amountToSteer to account for a Raven that might be chasing the sparrow.
+        ///This method is an event handler to calculate and set amountToSteer vector using the flocking algorithm rules
+        ///This method should add to amountToSteer the sum of the vectors returned by Cohesion, Avoidance and Alignment helper methods.
         ///</summary>
-        ///<param name="raven">A Raven object</param>
+        ///<param name="sparrows">List of sparrows</param>
         public void CalculateRavenAvoidance(Raven raven)
         {
-             //TODO: Add the vector returned by FleeRaven to the amountToSteer vector.
-             base.amountToSteer += FleeRaven(raven);
+            //TODO: Set the amountToSteer vector with the vectors returned by 
+            //Cohesion, Alignment, Avoidance methods
+
+       
         }
 
         ///<summary>
@@ -67,12 +61,17 @@ namespace FlockingBackend
         /// This method takes as input a sparrow list and calculates for this Sparrow, how much it should adjust its
         /// velocity to align itself with the nearby sparrows.
         ///</summary>
+        ///<summary>
+        /// The idea of alignment is for every sparrow to align its velocity to the average of the sparrows near it.
+        /// This method takes as input a sparrow list and calculates for this Sparrow, how much it should adjust its
+        /// velocity to align itself with the nearby sparrows.
+        ///</summary>
         private Vector2 Alignment (List<Sparrow> sparrows){
-            Vector2 sumVelocity = new Vector2();
+            Vector2 sumVelocity = new Vector2(0,0);
             int count = 0;
-            foreach(var sparrow in sparrows){
+            foreach(Sparrow sparrow in sparrows){
                      //Check if the squared distance is less than the squared neighbour radius
-                    if (Vector2.DistanceSquared(this.Position,sparrow.Position) < World.NeighbourRadius){
+                    if (Vector2.DistanceSquared(this.Position,sparrow.Position) < Math.Pow(World.NeighbourRadius,2)){
                         //Check if the sparrow in the list is not equal to this sparrow object (itself)
                         if(this.Position.Vx!=sparrow.Position.Vx && this.Position.Vy!=sparrow.Position.Vy){
                             //add sparrow’s velocity to the result vector.
@@ -81,6 +80,7 @@ namespace FlockingBackend
                     }
                 }
             }
+            if(count!=0){
             // Then, calculate the average velocity.
             Vector2 averageVelocity = sumVelocity / count;
 						//normalize the average velocity and multiply by maxspeed
@@ -90,8 +90,11 @@ namespace FlockingBackend
 						alignedVelocity = Vector2.NormalizeVector(alignedVelocity);
 						//Return the result vector.
 						return alignedVelocity;
+            }
+            else{
+                return sumVelocity;
+            }
         }
-
 
 				///<summary>
         /// Cohesion is similar to alignment except here every sparrows adjusts its position to match the average
@@ -102,7 +105,7 @@ namespace FlockingBackend
 					//sum position  of all sparrows near this Sparrow.
 						Vector2 sumPosition = new Vector2();
             int count =0;
-            foreach(var sparrow in sparrows){
+            foreach(Sparrow sparrow in sparrows){
                      //Check if the squared distance is less than the squared neighbour radius
                     if (Vector2.DistanceSquared(this.Position,sparrow.Position) < World.NeighbourRadius){
                         //Check if the sparrow in the list is not equal to this sparrow object (itself)
@@ -139,7 +142,7 @@ namespace FlockingBackend
 					Vector2 differencePosition = new Vector2();
 					Vector2 resultVector = new Vector2();
 					int count = 0;
-					foreach(var sparrow in sparrows){
+					foreach(Sparrow sparrow in sparrows){
                      //Check if the squared distance is less than the squared neighbour radius
                     if (Vector2.DistanceSquared(this.Position,sparrow.Position) < World.AvoidanceRadius){
                         //Check if the sparrow in the list is not equal to this sparrow object (itself)
@@ -169,6 +172,5 @@ namespace FlockingBackend
 
         //private Vector2 FleeRaven(Raven raven);
         
-        //inherits the AppearOnOppositeSide method 
     }
 }

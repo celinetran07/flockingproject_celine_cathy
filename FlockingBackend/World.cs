@@ -47,6 +47,7 @@ namespace FlockingBackend
             Random rnd = new Random();
             flockObj=new Flock();
 
+
             //int randVx=rnd.Next(0, Width);
             //int randVy=rnd.Next(0, Height);
 
@@ -58,16 +59,18 @@ namespace FlockingBackend
             }
             
             //Each Sparrow in the list must also subscribe to the Flock by calling the Flock’s Subscribe method with the 3 event handler methods of the Sparrow class
-            
+            foreach(var sparrow in SparrowListObj){
+            flockObj.Subscribe(sparrow.CalculateBehaviour,sparrow.Move,sparrow.CalculateRavenAvoidance);
+            }
             //Subscribe it to the Flock via the Flock object’s subscribe method and pass the 2 event handler methods to the subscribe method
-            //RavenObj=new Raven();
-
+            //flockObj.Subscribe(RavenObj.CalculateBehaviour,RavenObj.Move);
         }
 
         ///<summary>
         ///This method invokes the Flock’s RaiseMoveEvents method and passes the List<Sparrow> and Raven object to it
         ///</summary>
         public void Update(){
+            flockObj.RaiseMoveEvents(SparrowListObj, RavenObj);
 
         }
     }
