@@ -33,7 +33,7 @@ namespace FlockingBackend
             int randVelocityVy=rnd.Next(-4, 5);
             this.Velocity=new Vector2(randVelocityVx,randVelocityVy);
 
-            this.amountToSteer=new Vector2(0,0);
+            //this.amountToSteer=new Vector2(0,0);
 
         }
 
@@ -80,14 +80,31 @@ namespace FlockingBackend
         ///</summary>
         public void Move(){
             //Update Velocity by adding the amountToSteer to it
-            float velocityVx=amountToSteer.Vx + Velocity.Vx;
-            float velocityVy=amountToSteer.Vy + Velocity.Vy;
-            this.Velocity=new Vector2(velocityVx,velocityVy);
+						// Console.WriteLine("amount to steer vec "+ amountToSteer.Vx+", "+amountToSteer.Vy);
+						// Console.WriteLine("velocity to steer vec "+ Velocity.Vx+", "+Velocity.Vy);
+            // float velocityVx=amountToSteer.Vx + Velocity.Vx;
+            // float velocityVy=amountToSteer.Vy + Velocity.Vy;
+            // this.Velocity=new Vector2(velocityVx,velocityVy);
+						// Console.WriteLine("velocity add steer"+ Velocity.Vx+", "+Velocity.Vy);
 
             //Update Velocity by adding the amountToSteer to it
-            float positionVx=Position.Vx + Velocity.Vx;
-            float positionVy=Position.Vy + Velocity.Vy;
-            this.Position = new Vector2(positionVx, positionVy);
+						// Console.WriteLine("pos"+Position.Vx+","+Position.Vy);
+						// Console.WriteLine("velocity to steer vec "+ Velocity.Vx+", "+Velocity.Vy);
+            // float positionVx=Position.Vx + Velocity.Vx;
+            // float positionVy=Position.Vy + Velocity.Vy;
+            // this.Position = new Vector2(positionVx, positionVy);
+						// Console.WriteLine("position add velo"+ Position.Vx+", "+Position.Vy);
+
+						//Update Velocity by adding the amountToSteer to it
+						Console.WriteLine("amount to steer vec "+ amountToSteer.Vx+", "+amountToSteer.Vy);
+						Console.WriteLine("velocity to steer vec "+ Velocity.Vx+", "+Velocity.Vy);
+						this.Velocity = amountToSteer + this.Velocity;
+						Console.WriteLine("velocity add steer "+ Velocity.Vx+", "+Velocity.Vy);
+
+						Console.WriteLine("pos"+Position.Vx+","+Position.Vy);
+						Console.WriteLine("velocity to steer vec "+ Velocity.Vx+", "+Velocity.Vy);
+            this.Position = this.Velocity + this.Position;
+						Console.WriteLine("position add velo "+ Position.Vx+", "+Position.Vy);
 
             AppearOnOppositeSide();
             
