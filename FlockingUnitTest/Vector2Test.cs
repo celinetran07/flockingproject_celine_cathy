@@ -9,9 +9,9 @@ namespace FlockingUnitTest
         public void TestAddingOperator()
         {
             Vector2 actual;
-            Vector2 expected = new Vector2(6,8);
+            Vector2 expected = new Vector2(5,7);
             Vector2 a = new Vector2(3,4);
-            Vector2 b = new Vector2(3,4);
+            Vector2 b = new Vector2(2,3);
             Vector2 c = a + b;
             actual = c;
 
@@ -22,9 +22,9 @@ namespace FlockingUnitTest
         public void TestMinusOperator()
         {
             Vector2 actual;
-            Vector2 expected = new Vector2(0,0);
+            Vector2 expected = new Vector2(1,1);
             Vector2 a = new Vector2(3,4);
-            Vector2 b = new Vector2(3,4);
+            Vector2 b = new Vector2(2,3);
             Vector2 c = a - b;
             actual = c;
 
