@@ -68,9 +68,10 @@ namespace FlockingBackend
 						Vector2 emptyVector = new Vector2(0,0);
             int count = 0;
             foreach(var sparrow in sparrows){
-                //Check if the squared distance is less than the squared neighbour radius
-								var distanceSquared = Vector2.DistanceSquared(this.Position,sparrow.Position);
-            		if (distanceSquared < World.NeighbourRadius && distanceSquared !=0 && this != sparrow){   
+                    //Check if the squared distance is less than the squared neighbour radius
+					var distanceSquared = Vector2.DistanceSquared(this.Position,sparrow.Position);
+            		
+                    if (distanceSquared < World.NeighbourRadius && distanceSquared !=0 && this != sparrow){   
                         //add sparrow’s velocity to the result vector.
                         resultVelocity+=sparrow.Velocity;
                         count++;
@@ -78,15 +79,15 @@ namespace FlockingBackend
                 }
             }
             if(count!=0){
-            // Then, calculate the average velocity.
-							resultVelocity = resultVelocity / count;
-							//normalize the average velocity and multiply by maxspeed
-							resultVelocity = Vector2.NormalizeVector(resultVelocity) * World.MaxSpeed;
-							//subtract this sparrow’s velocity from the calculated average and normalize again
-							resultVelocity = resultVelocity - this.Velocity;
-							resultVelocity = Vector2.NormalizeVector(resultVelocity);
-							//Return the result vector.
-							return resultVelocity;
+                // Then, calculate the average velocity.
+                resultVelocity = resultVelocity / count;
+				//normalize the average velocity and multiply by maxspeed
+				resultVelocity = Vector2.NormalizeVector(resultVelocity) * World.MaxSpeed;
+				//subtract this sparrow’s velocity from the calculated average and normalize again
+				resultVelocity = resultVelocity - this.Velocity;
+				resultVelocity = Vector2.NormalizeVector(resultVelocity);
+				//Return the result vector.
+				return resultVelocity;
             }
             else{
             	return emptyVector;

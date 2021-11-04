@@ -25,12 +25,13 @@ namespace FlockingBackend
         public Bird(){
             Random rnd = new Random();
 
-            int randPositionVx=rnd.Next(0, World.Width);
-            int randPositionVy=rnd.Next(0, World.Height);
+            float randPositionVx=rnd.Next(0, World.Width);
+            float randPositionVy=rnd.Next(0, World.Height);
             this.Position=new Vector2(randPositionVx,randPositionVy);
 
-            int randVelocityVx=rnd.Next(-4, 5);
-            int randVelocityVy=rnd.Next(-4, 5);
+            //Initialize the velocity vector to a random value in the range of -4 to 4
+            float randVelocityVx=rnd.Next(-1*World.MaxSpeed, 5);
+            float randVelocityVy=rnd.Next(-1*World.MaxSpeed, 5);
             this.Velocity=new Vector2(randVelocityVx,randVelocityVy);
 
             //this.amountToSteer=new Vector2(0,0);
