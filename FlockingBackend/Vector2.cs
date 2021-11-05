@@ -2,6 +2,8 @@ using System;
 
 namespace FlockingBackend
 {
+		///	<author>Cathy Tham</author>
+		///	<author>Celine Tran</author>
     public struct Vector2
     {
         public float Vx{

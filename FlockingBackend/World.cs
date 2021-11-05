@@ -2,7 +2,9 @@
 using System.Collections.Generic ;
 
 namespace FlockingBackend
-{
+{		
+		///	<author>Cathy Tham</author>
+		///	<author>Celine Tran</author>
     public class World
     {
         /*private Flock object field, public getter-only properties 
