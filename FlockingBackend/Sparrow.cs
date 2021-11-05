@@ -45,18 +45,16 @@ namespace FlockingBackend
          base.amountToSteer = Alignment(sparrows)+Cohesion(sparrows)+Avoidance(sparrows);
         }
 
-        ///<summary>
-        ///This method is an event handler to calculate and set amountToSteer vector using the flocking algorithm rules
-        ///This method should add to amountToSteer the sum of the vectors returned by Cohesion, Avoidance and Alignment helper methods.
+         ///<summary>
+        ///This method is an event handler to calculate and update amountToSteer vector with the amount to steer to flee a chasing raven
         ///</summary>
-        ///<param name="sparrows">List of sparrows</param>
+        ///<param name="raven">A Raven object</param>
         public void CalculateRavenAvoidance(Raven raven)
         {
-            //TODO: Set the amountToSteer vector with the vectors returned by 
-            //Cohesion, Alignment, Avoidance methods
-
-       
+             //TODO: Add the vector returned by FleeRaven to the amountToSteer vector.
+             //base.amountToSteer=FleeRaven(raven);
         }
+
 
         ///<summary>
         /// The idea of alignment is for every sparrow to align its velocity to the average of the sparrows near it.
