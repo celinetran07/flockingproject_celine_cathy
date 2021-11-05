@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace FlockingBackend {
@@ -8,8 +7,6 @@ namespace FlockingBackend {
 				for(int i =0; i<World.InitialCount;i++){
 					Sparrow sparrows = new Sparrow();
 					ls.Add(sparrows);
-					Console.WriteLine(sparrows.Position.Vx + ", "+ sparrows.Position.Vy);
-					
 					sparrows.Move();
 				}
 
