@@ -167,7 +167,7 @@ namespace FlockingBackend
                 //Normalize the average vector and multiply by MaxSpeed.
                 resultVector = Vector2.NormalizeVector(resultVector) * World.MaxSpeed;
                 /*subtract this sparrow’s velocity from the calculated average and normalize again.*/
-                    resultVector = resultVector - this.Velocity;
+                resultVector = resultVector - this.Velocity;
                 /*Normalize the final vector and return the result.*/
                 resultVector = Vector2.NormalizeVector(resultVector);
                 return resultVector;
@@ -179,4 +179,31 @@ namespace FlockingBackend
 			
         }
 			
+        ///<summary>
+		///This method takes as input a Raven object and 
+        ///returns a Vector2 representing the amount to steer to flee the raven.
+        ///</summary>
+        private Vector2 FleeRaven (Raven raven){
+            Vector2 differencePosition = new Vector2(0,0);
+            Vector2 emptyVector = new Vector2(0,0);
+            //Calculate the squared distance between this Sparrow’s position and the raven.
+            var distanceSquared = Vector2.DistanceSquared(this.Position,raven.Position);
+            //If the calculated squared distance is less than the squared avoidance radius, 
+            if (distanceSquared < World.AvoidanceRadius && distanceSquared !=0){
+                //calculate the difference between the two positions by 
+                //subtracting the raven’s position from this sparrow’s position. 
+                differencePosition=this.Position - raven.Position;
+                //Then divide the difference by the distance.
+                //Then divide the difference by the distance
+				differencePosition = differencePosition / distanceSquared;
+				//Normalize the difference you just calculated and multiply by Max speed.
+                differencePosition = Vector2.NormalizeVector(differencePosition) * World.MaxSpeed;
+                return differencePosition;
+            }
+            else{
+                return emptyVector;
+            }
+        }
+        
     }
+}

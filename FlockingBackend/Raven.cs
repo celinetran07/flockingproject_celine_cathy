@@ -7,7 +7,7 @@ namespace FlockingBackend
     ///This class is used to represent a single raven. 
     ///This class is just a starting point. Complete the TODO sections
     ///</summary>
-    public class Raven
+    public class Raven:Bird
     {
         //TODO: Add the constructor, properties and fields as specified in the instructions document.
 
