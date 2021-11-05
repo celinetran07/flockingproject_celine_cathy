@@ -42,7 +42,7 @@ namespace FlockingBackend
 						
 						//amountToSteer = new Vector2(0,0);
 
-         base.amountToSteer = Alignment(sparrows)+Cohesion(sparrows);
+         base.amountToSteer = Alignment(sparrows)+Cohesion(sparrows)+Avoidance(sparrows);
         }
 
         ///<summary>
@@ -129,50 +129,54 @@ namespace FlockingBackend
             else{
             	return emptyVector;
             }
-    }
+        }
 
 
-				///<summary>
-				///The idea behind avoidance is slightly different compared to the other two behaviours. 
-				///Here, every sparrow tries to adjust its velocity to avoid converging into the sparrows near it. To do so, the algorithm is as follows. 
-				///</summary>
-        // private Vector2 Avoidance (List<Sparrow> sparrows){
-				// /*1.For each sparrow in the list of Sparrows, calculate the squared distance between this Sparrow’s position and a sparrow in the list.*/
-				// /*2.If the calculated squared distance is less than the squared avoidance radius (Note, the avoidance radius is different from the 
-				// 	neighbour radius) and the sparrow is not itself, calculate the difference between the two positions by subtracting the other 
-				// 	sparrow’s position from this sparrow’s position. */
-				// 	Vector2 differencePosition = new Vector2();
-				// 	Vector2 resultVector = new Vector2();
-				// 	int count = 0;
-				// 	foreach(Sparrow sparrow in sparrows){
-        //              //Check if the squared distance is less than the squared neighbour radius
-        //             if (Vector2.DistanceSquared(this.Position,sparrow.Position) < World.AvoidanceRadius){
-        //                 //Check if the sparrow in the list is not equal to this sparrow object (itself)
-        //                 if(this.Position.Vx!=sparrow.Position.Vx && this.Position.Vy!=sparrow.Position.Vy){
-        //                     //calculate the difference between the two positions by subtracting the other sparrow’s position from this sparrow’s position.
-				// 										differencePosition = this.Position - sparrow.Position;
-				// 										differencePosition = differencePosition / Vector2.DistanceSquared(this.Position,sparrow.Position);
-				// 										resultVector += differencePosition;
-				// 										count++;
-        //             }
-        //         }
+		///<summary>
+		///The idea behind avoidance is slightly different compared to the other two behaviours. 
+		///Here, every sparrow tries to adjust its velocity to avoid converging into the sparrows near it. To do so, the algorithm is as follows. 
+		///</summary>
+        private Vector2 Avoidance (List<Sparrow> sparrows){
+			/*1.For each sparrow in the list of Sparrows, calculate the squared distance between this Sparrow’s position and a sparrow in the list.*/
+			/*2.If the calculated squared distance is less than the squared avoidance radius (Note, the avoidance radius is different from the 
+			neighbour radius) and the sparrow is not itself, calculate the difference between the two positions by subtracting the other 
+			sparrow’s position from this sparrow’s position. */
+			Vector2 differencePosition = new Vector2(0,0);
+			Vector2 resultVector = new Vector2(0,0);
+            Vector2 emptyVector = new Vector2(0,0);
+			int count = 0;
+			foreach(Sparrow sparrow in sparrows){
+                //Check if the squared distance is less than the squared neighbour radius
+                //and the sparrow is not itself
+				var distanceSquared = Vector2.DistanceSquared(this.Position,sparrow.Position);
+                if (distanceSquared < World.AvoidanceRadius && distanceSquared !=0 && this != sparrow){
+                    //calculate the difference between the two positions by subtracting the other sparrow’s position from this sparrow’s position.
+					differencePosition = this.Position - sparrow.Position;
+                    //Then divide the difference by the distance
+					differencePosition = differencePosition / distanceSquared;
+					//Add this difference to a result vector
+                    resultVector += differencePosition;
+					count++;
+                    }
+                }
+
+            if(count!=0){
+                //calculate the average
+                resultVector = resultVector / count;
+                //Repeat steps 4, 5 from Alignment 
+                //Normalize the average vector and multiply by MaxSpeed.
+                resultVector = Vector2.NormalizeVector(resultVector) * World.MaxSpeed;
+                /*subtract this sparrow’s velocity from the calculated average and normalize again.*/
+                    resultVector = resultVector - this.Velocity;
+                /*Normalize the final vector and return the result.*/
+                resultVector = Vector2.NormalizeVector(resultVector);
+                return resultVector;
+            }
+            else{
+                return emptyVector;
+            }
+
 			
-        //     }
-				// /*3.Then divide the difference by the distance. The reason for this is we want to set the magnitude of the velocity
-				// 	 of this sparrow to be inversely proportional to the distance of a neighbouring sparrow. That is, if the sparrow is further away, 
-				// 	 this sparrow only needs to adjust its velocity by a small amount and the closer the neighbouring sparrow is, 
-				// 	 the more this sparrow needs to adjust its velocity. Add this difference to a result vector and calculate the average.*/
-
-				// /*4.Repeat steps 4, 5 from Alignment for the average difference vector that you just calculated and return the result.*/
-        // }
-
-
-
-
-
-
-
-        //private Vector2 FleeRaven(Raven raven);
-        
+        }
+			
     }
-}
