@@ -32,9 +32,8 @@ namespace FlockingBackend
         /// by adding to amountToSteer the sum of the vectors returned by Cohesion, Avoidance and Alignment helper methods.
         /// </summary>
         /// <param name="sparrows">List of sparrows</param>
-        public override void CalculateBehaviour(List<Sparrow> sparrows) 
-        {
-         base.amountToSteer = Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
+        public override void CalculateBehaviour(List<Sparrow> sparrows){
+        		base.amountToSteer = Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
         }
 
 
@@ -44,8 +43,8 @@ namespace FlockingBackend
         /// <param name="raven">A Raven object</param>
         public void CalculateRavenAvoidance(Raven raven)
         {
-             //Add the vector returned by FleeRaven to the amountToSteer vector.
-             //base.amountToSteer = FleeRaven(raven);
+            //Add the vector returned by FleeRaven to the amountToSteer vector.
+            base.amountToSteer = FleeRaven(raven);
         }
 
 
@@ -172,25 +171,24 @@ namespace FlockingBackend
         ///	</summary>
 				///	<param name="raven"> The raven in question. </param>
 				///	<returns> The resulting vector after FleeRaven.</returns>
-        private Vector2 FleeRaven (Raven raven){
+        public Vector2 FleeRaven (Raven raven){
             Vector2 resultVector = new Vector2(0,0);
             Vector2 emptyVector = new Vector2(0,0);
             //Calculate the squared distance between this Sparrow’s position and the raven.
             var distanceSquared = Vector2.DistanceSquared(this.Position,raven.Position);
+						Console.WriteLine("Distance squared: "+ distanceSquared);
+						Console.WriteLine("Raven Position: "+raven.Position.Vx +","+ raven.Position.Vy);
             //If the calculated squared distance is less than the squared avoidance radius, 
-            if ((distanceSquared < Math.Pow(World.AvoidanceRadius,2)) && (distanceSquared !=0)){
+            if ((distanceSquared < Math.Pow(World.AvoidanceRadius,2)) && (distanceSquared != 0)){
+							Console.WriteLine("entered the if statement ");
                 //calculate the difference between the two positions 
                 resultVector = this.Position - raven.Position;
                 //Divide the difference by the distance.
 								resultVector = resultVector / distanceSquared;
 								//Normalize the difference just calculated and multiply by Max speed.
                 resultVector = Vector2.NormalizeVector(resultVector) * World.MaxSpeed;
-                return resultVector;
             }
-            else{
-								//return empty vector if the count is 0
-                return emptyVector;
-            }
+						return resultVector;
         } 
     }
 }
