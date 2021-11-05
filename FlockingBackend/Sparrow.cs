@@ -42,7 +42,7 @@ namespace FlockingBackend
 						
 						//amountToSteer = new Vector2(0,0);
 
-         base.amountToSteer = Alignment(sparrows);
+         base.amountToSteer = Alignment(sparrows)+Cohesion(sparrows);
         }
 
         ///<summary>
@@ -65,7 +65,7 @@ namespace FlockingBackend
         ///</summary>
         private Vector2 Alignment (List<Sparrow> sparrows){
             Vector2 resultVelocity = new Vector2(0,0);
-						Vector2 emptyVector = new Vector2(0,0);
+			Vector2 emptyVector = new Vector2(0,0);
             int count = 0;
             foreach(var sparrow in sparrows){
                     //Check if the squared distance is less than the squared neighbour radius
@@ -94,38 +94,42 @@ namespace FlockingBackend
             }
         }
 
-				///<summary>
+		///<summary>
         /// Cohesion is similar to alignment except here every sparrows adjusts its position to match the average
-				/// position of the neighbouring sparrows. The algorithm is almost the same as alignment except we are 
-				///calculating average position instead of velocity. All the other steps are the same. 
+		/// position of the neighbouring sparrows. The algorithm is almost the same as alignment except we are 
+		///calculating average position instead of velocity. All the other steps are the same. 
         ///</summary>
         private Vector2 Cohesion (List<Sparrow> sparrows){
-					//sum position  of all sparrows near this Sparrow.
-						Vector2 sumPosition = new Vector2();
+            Vector2 resultPosition = new Vector2(0,0);
+			//sum position  of all sparrows near this Sparrow.
+			Vector2 emptyVector = new Vector2(0,0);
             int count =0;
             foreach(Sparrow sparrow in sparrows){
-                     //Check if the squared distance is less than the squared neighbour radius
-                    if (Vector2.DistanceSquared(this.Position,sparrow.Position) < World.NeighbourRadius){
-                        //Check if the sparrow in the list is not equal to this sparrow object (itself)
-                        if(this.Position.Vx!=sparrow.Position.Vx && this.Position.Vy!=sparrow.Position.Vy){
-                            //add sparrow’s velocity to the result vector.
-                            sumPosition+=sparrow.Position;
-                            count++;
+                    //Check if the squared distance is less than the squared neighbour radius
+					var distanceSquared = Vector2.DistanceSquared(this.Position,sparrow.Position);
+                    if (distanceSquared < World.NeighbourRadius && distanceSquared !=0 && this != sparrow){
+                        resultPosition+=sparrow.Position;
+                        count++;
                     }
                 }
+            
+            if(count!=0){
+                //Calculate the avg position of the sparrow near this sparrow
+                resultPosition = resultPosition / count;
+                /*2.Move the sparrow to the average position you just calculated*/
+                resultPosition = resultPosition - this.Position;
+				/*3.Normalize the result vector and multiply by MaxSpeed.*/	
+				resultPosition = Vector2.NormalizeVector(resultPosition) * World.MaxSpeed;
+				/*4.Now we want to get the sparrow’s velocity after displacement.*/
+				resultPosition = resultPosition - this.Velocity;
+                /*Normalize the final vector and return the result.*/
+				resultPosition = Vector2.NormalizeVector(resultPosition);
+				return resultPosition;
             }
-            //calculate the average position.
-            Vector2 averagePosition = sumPosition / count;
-						/*2.Move the sparrow to the average position you just calculated*/
-						Vector2 displacementVector = averagePosition - this.Velocity;
-						/*3.Normalize the result vector and multiply by MaxSpeed.*/	
-						displacementVector = Vector2.NormalizeVector(displacementVector*World.MaxSpeed);
-						/*4.Now we want to get the sparrow’s velocity after displacement.*/
-						Vector2 vectorVelocity = displacementVector - this.Velocity;
-						/*Normalize the final vector and return the result.*/
-						vectorVelocity =  Vector2.NormalizeVector(displacementVector);
-						return vectorVelocity;
-        }
+            else{
+            	return emptyVector;
+            }
+    }
 
 
 				///<summary>
