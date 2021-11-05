@@ -18,10 +18,9 @@ namespace FlockingBackend
 				///Abstract method
         public abstract void CalculateBehaviour(List<Sparrow> sparrowList);
 
-        ///<summary>
-        ///This constructor initializes the Position vector at a random position
-        ///It also initializes the velocity vector to a random value and the remainin Vector2 fields.
-        ///</summary>
+        ///	<summary> This constructor initializes the Position vector at a random position.
+        ///	It also initializes the velocity vector to a random value and the remainin Vector2 fields.
+        ///	</summary>
         public Bird(){
             Random rnd = new Random();
 
@@ -35,10 +34,10 @@ namespace FlockingBackend
             this.Velocity=new Vector2(randVelocityVx,randVelocityVy);
         }
 
-        ///<summary>
-        ///This constructor for testing purposes that takes 4 ints/floats as input and sets the Position and
-				/// Velocity vector using the input parameters
-        ///</summary>
+        ///	<summary>
+        ///	This constructor for testing purposes that takes 4 ints/floats as input and sets the Position
+				/// and Velocity vector using the input parameters 
+				///</summary>
         ///<param name="positionVx"></param>
 				///<param name="positionVy"></param>
 				///<param name="velocityVx"></param>
