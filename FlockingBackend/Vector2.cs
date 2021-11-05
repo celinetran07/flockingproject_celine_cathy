@@ -19,13 +19,13 @@ namespace FlockingBackend
     public static Vector2 operator -(Vector2 a, Vector2 b){
         float x,y;
         x = a.Vx - b.Vx;
-        y = a.Vy - a.Vy;
+        y = a.Vy - b.Vy;
         return new Vector2(x,y); 
     }
      public static Vector2 operator +(Vector2 a, Vector2 b){
         float x,y;
         x = a.Vx + b.Vx;
-        y = a.Vy + a.Vy;
+        y = a.Vy + b.Vy;
         return new Vector2(x,y); 
     }
      public static Vector2 operator /(Vector2 a, float b){
