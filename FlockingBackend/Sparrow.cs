@@ -176,11 +176,8 @@ namespace FlockingBackend
             Vector2 emptyVector = new Vector2(0,0);
             //Calculate the squared distance between this Sparrow’s position and the raven.
             var distanceSquared = Vector2.DistanceSquared(this.Position,raven.Position);
-						Console.WriteLine("Distance squared: "+ distanceSquared);
-						Console.WriteLine("Raven Position: "+raven.Position.Vx +","+ raven.Position.Vy);
             //If the calculated squared distance is less than the squared avoidance radius, 
             if ((distanceSquared < Math.Pow(World.AvoidanceRadius,2)) && (distanceSquared != 0)){
-							Console.WriteLine("entered the if statement ");
                 //calculate the difference between the two positions 
                 resultVector = this.Position - raven.Position;
                 //Divide the difference by the distance.
