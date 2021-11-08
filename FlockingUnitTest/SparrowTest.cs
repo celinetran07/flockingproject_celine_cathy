@@ -124,11 +124,28 @@ namespace FlockingUnitTest
 				[TestMethod]
       	public void  TestFleeRaven()
         {  
+					List<Sparrow> sparrows = new List<Sparrow>();
+					Sparrow sparrow1 = new Sparrow(2,4,5,6);
+					Raven raven = new Raven(3,4,5,6);
+					float expX = -4;
+       		float expY = 0f;
+					//Act
+ 					Vector2 result = sparrow1.FleeRaven(raven);
+					//Assert
+					Assert.AreEqual(expX, result.Vx, 0.01);
+					Assert.AreEqual(expY, result.Vy, 0.01);
 				}
 
 					[TestMethod]
       	public void  TestCalculateBehaviour()
         {  
+					Console.WriteLine();
+					List<Sparrow> sparrows = new List<Sparrow>();
+					Sparrow sparrow1 = new Sparrow(2,4,5,6);
+					Sparrow sparrow2 = new Sparrow(4,5,6,7);
+					Sparrow sparrow3 = new Sparrow(8,9,10,11);
+					sparrows.Add(sparrow2);
+					sparrows.Add(sparrow3);
 				}
 					[TestMethod]
       	public void  TestCalculateRavenAvoidance()
