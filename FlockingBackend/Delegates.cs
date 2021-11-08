@@ -1,8 +1,10 @@
-using System;
 using System.Collections.Generic ;
 
 namespace FlockingBackend
-{
+{		
+		///	<author>Cathy Tham</author>
+    /// <summary> File that declares list of delegates that will be used to subscribe the sparrows/raven to the flock. </summary>
+
     //This delegate will be used to raise the event to calculate the movement vector for each sparrow/the raven
     public delegate void CalculateMoveVector(List<Sparrow> sparrowlist);
 
