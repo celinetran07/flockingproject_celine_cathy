@@ -10,7 +10,7 @@ namespace FlockingUnitTest
     {
 			
 				[TestMethod]
-      	public void TestAlignmentWithResult()
+      	public void TestAlignmentReturnsResultVector()
         {  
 					//Arrange 
 					List<Sparrow> sparrows = new List<Sparrow>();
@@ -49,7 +49,7 @@ namespace FlockingUnitTest
 
 
 				[TestMethod]
-      	public void TestCohesionWithResult()
+      	public void TestCohesionReturnsResultVector()
         {  
 					List<Sparrow> sparrows = new List<Sparrow>();
 					Sparrow sparrow1 = new Sparrow(2,4,5,6);
@@ -86,9 +86,40 @@ namespace FlockingUnitTest
 
 
 				[TestMethod]
-      	public void  TestAvoidance()
+      	public void  TestAvoidanceReturnsResultVector()
         {  
-				} 
+					List<Sparrow> sparrows = new List<Sparrow>();
+					Sparrow sparrow1 = new Sparrow(2,4,5,6);
+					Sparrow sparrow2 = new Sparrow(4,5,6,7);
+					Sparrow sparrow3 = new Sparrow(8,9,10,11);
+					sparrows.Add(sparrow2);
+					sparrows.Add(sparrow3);
+					float expX = -0.728f;
+       		float expY = -0.684f;
+					//Act
+ 					Vector2 result = sparrow1.Avoidance(sparrows);
+					//Assert
+					Assert.AreEqual(expX, result.Vx, 0.01);
+					Assert.AreEqual(expY, result.Vy, 0.01);
+				}
+
+				[TestMethod]
+      	public void  TestAvoidanceReturnsDefaultVector()
+        {  
+					List<Sparrow> sparrows = new List<Sparrow>();
+					Sparrow sparrow1 = new Sparrow(2,4,5,6);
+					Sparrow sparrow2 = new Sparrow(2,4,5,6);
+					Sparrow sparrow3 = new Sparrow(2,4,5,6);
+					sparrows.Add(sparrow2);
+					sparrows.Add(sparrow3);
+					float expX = 0f;
+       		float expY = 0f;
+					//Act
+ 					Vector2 result = sparrow1.Avoidance(sparrows);
+					//Assert
+					Assert.AreEqual(expX, result.Vx, 0.01);
+					Assert.AreEqual(expY, result.Vy, 0.01);
+				}  
 
 				[TestMethod]
       	public void  TestFleeRaven()
