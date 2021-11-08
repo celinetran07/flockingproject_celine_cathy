@@ -82,6 +82,13 @@ namespace FlockingBackend
 						return distance;
 				}
 
+				/*Sparrow sparrow1 = new Sparrow(2,4,5,6);
+					Raven raven = new Raven(3,4,5,6);
+					1
+					this.Position - raven.Position
+
+					*/
+
 
 				/// <summary> 
 				///	A static Normalize method that takes a Vector and returns a new Vector which is normalized.

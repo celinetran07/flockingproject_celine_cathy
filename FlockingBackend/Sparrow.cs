@@ -55,7 +55,7 @@ namespace FlockingBackend
         ///	</summary>
 				///	<param name="sparrows"> A list of sparrows. </param>
 				///	<returns> The resulting vector after alignment.</returns>
-        private Vector2 Alignment (List<Sparrow> sparrows){
+        public Vector2 Alignment (List<Sparrow> sparrows){
             Vector2 resultVelocity = new Vector2(0,0);
 						Vector2 emptyVector = new Vector2(0,0);
             int count = 0;
@@ -93,10 +93,10 @@ namespace FlockingBackend
 				/// </summary>
 				///	<param name="sparrows"> A list of sparrows. </param>
 				///	<returns> The resulting vector after Cohesion.</returns>
-        private Vector2 Cohesion (List<Sparrow> sparrows){
+        public Vector2 Cohesion (List<Sparrow> sparrows){
             Vector2 resultPosition = new Vector2(0,0);
 						Vector2 emptyVector = new Vector2(0,0);
-            int count =0;
+            int count = 0;
 						//sum position of all sparrows near this Sparrow
             foreach(Sparrow sparrow in sparrows){
                 //Check if the squared distance is less than the squared neighbour radius
@@ -129,7 +129,7 @@ namespace FlockingBackend
 			///	<summary> This method allows every sparrow to try to adjust its velocity to avoid converging into the sparrows near it. </summary>
 			///	<param name="sparrows"> A list of sparrows. </param>
 			///	<returns> The resulting vector after Avoidance.</returns>
-      private Vector2 Avoidance (List<Sparrow> sparrows){
+      public Vector2 Avoidance (List<Sparrow> sparrows){
 					Vector2 differencePosition = new Vector2(0,0);
 					Vector2 resultVector = new Vector2(0,0);
 					Vector2 emptyVector = new Vector2(0,0);
@@ -173,7 +173,6 @@ namespace FlockingBackend
 				///	<returns> The resulting vector after FleeRaven.</returns>
         public Vector2 FleeRaven (Raven raven){
             Vector2 resultVector = new Vector2(0,0);
-            Vector2 emptyVector = new Vector2(0,0);
             //Calculate the squared distance between this Sparrow’s position and the raven.
             var distanceSquared = Vector2.DistanceSquared(this.Position,raven.Position);
             //If the calculated squared distance is less than the squared avoidance radius, 
@@ -185,6 +184,7 @@ namespace FlockingBackend
 								//Normalize the difference just calculated and multiply by Max speed.
                 resultVector = Vector2.NormalizeVector(resultVector) * World.MaxSpeed;
             }
+						//returns vector that is set to default 0,0
 						return resultVector;
         } 
     }
