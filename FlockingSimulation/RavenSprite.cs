@@ -11,6 +11,7 @@ namespace FlockingSimulation{
     ///<summary>
     ///This class is responsible for displaying the raven
     ///</summary>
+    ///<author>Cathy Tham</author>
     public class RavenSprite:DrawableGameComponent{
 	    //to render
         private SpriteBatch spriteBatch;
@@ -20,10 +21,10 @@ namespace FlockingSimulation{
         private Raven ravenObj;
 
         ///<summary>
-        ///This constructor initialize new Game1 to run the game
+        ///This constructor initialize new Game1 and Raven objects to run the game
         ///</summary>
         ///<param name="game)">Game1, game class of the game</param> 
-        ///<param name="sparrowListObj)">Raven, a raven object</param>
+        ///<param name="ravenObj)">Raven, a raven object</param>
         public RavenSprite(Game1 game, Raven ravenObj): base(game)
         {
             // TODO: Construct any child components here
@@ -32,7 +33,7 @@ namespace FlockingSimulation{
         }
 
         ///<summary>
-        ///Initialize() 
+        ///Initialize() is used to initialize 
         ///</summary>
         public override void Initialize()
         { 
@@ -63,7 +64,7 @@ namespace FlockingSimulation{
         }
 
         ///<summary>
-        ///Draw() used to draw the game
+        ///Draw() used to draw the raven to the window
         ///</summary>
         ///<param name="gameTime)">GameTime of the game</param>
         public override void Draw(GameTime gameTime)
