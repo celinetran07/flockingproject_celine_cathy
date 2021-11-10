@@ -74,7 +74,7 @@ namespace FlockingBackend
         ///It updates Velocity by adding the amountToSteer to it, updates position by adding velocity to it.
         ///Also, it should make sure the sparrow doesn't fly "outside" the edge by calling AppearOnOppositeSide method
         ///</summary>
-        public void Move(){
+        public virtual void Move(){
 						//Update Velocity by adding the amountToSteer to it
 						
 						//Console.WriteLine("amount to steer vec "+ amountToSteer.Vx+", "+amountToSteer.Vy);

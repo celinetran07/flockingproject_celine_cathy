@@ -35,6 +35,25 @@ namespace FlockingBackend
             base.amountToSteer = ChaseSparrow(sparrows);
         }
 
+        ///<summary>
+        ///This method is the event handler which applies the amountToSteer calculated.
+        ///It updates Velocity by adding the amountToSteer to it, updates position by adding velocity to it.
+        ///Also, it should make sure the sparrow doesn't fly "outside" the edge by calling AppearOnOppositeSide method
+        ///</summary>
+        public override void Move(){
+						//Update Velocity by adding the amountToSteer to it
+						
+						//Console.WriteLine("amount to steer vec "+ amountToSteer.Vx+", "+amountToSteer.Vy);
+						//Console.WriteLine("velocity to steer vec "+ Velocity.Vx+", "+Velocity.Vy);
+						this.Velocity = amountToSteer + this.Velocity;
+						//Console.WriteLine("position: "+Position.Vx+","+Position.Vy);
+            this.Position = this.Velocity + this.Position;
+					  this.Velocity=Vector2.NormalizeVector(this.Velocity)*World.MaxSpeed;	
+
+            AppearOnOppositeSide();
+            
+        }
+
 
         ///<summary> This method is a private helper methods to implement chase sparrows. </summary>
         ///<param name="sparrows">List of sparrows</param>
