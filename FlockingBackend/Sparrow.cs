@@ -180,7 +180,7 @@ namespace FlockingBackend
                 //calculate the difference between the two positions 
                 resultVector = this.Position - raven.Position;
                 //Divide the difference by the distance.
-								resultVector = resultVector / distanceSquared;
+								resultVector = resultVector / (float)Math.Sqrt(distanceSquared);
 								//Normalize the difference just calculated and multiply by Max speed.
                 resultVector = Vector2.NormalizeVector(resultVector) * World.MaxSpeed;
             }

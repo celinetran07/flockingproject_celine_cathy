@@ -23,7 +23,7 @@ namespace FlockingBackend
         {
             get 
             {
-                return (float)Math.Atan2(this.Velocity.Vx, this.Velocity.Vy); 
+                return (float)Math.Atan2(this.Velocity.Vy, this.Velocity.Vx); 
             }
         }
 
