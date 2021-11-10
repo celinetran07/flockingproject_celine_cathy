@@ -12,6 +12,7 @@ namespace FlockingSimulation{
     ///<summary>
     ///This class is responsible for displaying all the sparrows
     ///</summary>
+    ///<author>Cathy Tham</author>
     public class SparrowFlockSprite:DrawableGameComponent{
 	    private int originOfRotation=10;
         private SpriteBatch spriteBatch;
@@ -21,7 +22,7 @@ namespace FlockingSimulation{
         private List<Sparrow> sparrowListObj;
 
         ///<summary>
-        ///This constructor initialize new Game1 to run the game
+        ///This constructor initialize new Game1 and Sparrow objects to run the game
         ///</summary>
         ///<param name="game)">Game1, game class of the game</param>
         ///<param name="sparrowListObj)">List<Sparrow> list of the sparrows</param>
@@ -33,7 +34,7 @@ namespace FlockingSimulation{
         }
 
         ///<summary>
-        ///Initialize() 
+        ///Initialize()  is used to initialize 
         ///</summary>
         public override void Initialize()
         { 
@@ -64,7 +65,7 @@ namespace FlockingSimulation{
         }
 
         ///<summary>
-        ///Draw() used to draw the game
+        ///Draw() used to draw the sparrows to the game
         ///</summary>
         ///<param name="gameTime)">GameTime of the game</param>
         public override void Draw(GameTime gameTime)
