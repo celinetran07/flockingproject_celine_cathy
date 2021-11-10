@@ -13,6 +13,7 @@ namespace FlockingSimulation{
     ///</summary>
     ///<author>Cathy Tham</author>
     public class RavenSprite:DrawableGameComponent{
+        private int originOfRotation=10;
 	    //to render
         private SpriteBatch spriteBatch;
         private Texture2D ravenTexture;
@@ -70,7 +71,8 @@ namespace FlockingSimulation{
         public override void Draw(GameTime gameTime)
         { 
             spriteBatch.Begin();
-            spriteBatch.Draw(ravenTexture, new Microsoft.Xna.Framework.Vector2(100, 100),Color.White);;
+            //spriteBatch.Draw(ravenTexture, new Microsoft.Xna.Framework.Vector2(100, 100),Color.White);;
+            spriteBatch.Draw(ravenTexture, new Microsoft.Xna.Framework.Vector2(ravenObj.Position.Vx, ravenObj.Position.Vy), null, Color.White, ravenObj.Rotation, new Microsoft.Xna.Framework.Vector2(originOfRotation,originOfRotation), 1, SpriteEffects.None, 0f);
             spriteBatch.End();
 
             // TODO: Add your drawing code here  
