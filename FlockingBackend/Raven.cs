@@ -3,22 +3,22 @@ using System.Collections.Generic;
 
 namespace FlockingBackend
 {
-		///	<author>Cathy Tham</author>
-		///	<author>Celine Tran</author>
-    ///	<summary> This class is used to represent a single raven. </summary>
+		///<author>Cathy Tham</author>
+		///<author>Celine Tran</author>
+    ///<summary> This class is used to represent a single raven. </summary>
     public class Raven:Bird
     {
-			/// <summary> Constructor invoking the bird class's constructor. </summary>
+			///<summary>Constructor invoking the bird class's constructor. </summary>
         public Raven():base()
         {
         }
-				/// <summary> Constructor invoking the bird class's test constructor. </summary>
+				///<summary> Constructor invoking the bird class's test constructor. </summary>
         public Raven(int positionVx, int positionVy, int velocityVx, int velocityVy)
         :base(positionVx,positionVy,velocityVx,velocityVy)
         {
         }
 
-        ///	<summary> Property <c>Rotation</c> to rotate the Sparrow to face the direction it is moving toward. </summary>
+        ///<summary> Property <c>Rotation</c> to rotate the Sparrow to face the direction it is moving toward. </summary>
         public override float Rotation
         {
             get{
@@ -27,8 +27,8 @@ namespace FlockingBackend
         }
 
 
-        ///	<summary> This method is an event handler to calculate the amountToSteer vector for the raven. </summary>
-        ///	<param name="sparrows">List of sparrows</param>
+        ///<summary> This method is an event handler to calculate the amountToSteer vector for the raven. </summary>
+        ///<param name="sparrows">List of sparrows</param>
         public override void CalculateBehaviour(List<Sparrow> sparrows) 
         {
             base.amountToSteer = ChaseSparrow(sparrows);

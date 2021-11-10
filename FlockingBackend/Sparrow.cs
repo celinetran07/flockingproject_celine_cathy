@@ -2,23 +2,23 @@ using System;
 using System.Collections.Generic;
 namespace FlockingBackend
 {
-		///	<author>Cathy Tham</author>
-		///	<author>Celine Tran</author>
-    /// <summary> This class is used to represent a single sparrow. </summary>
+		///<author>Cathy Tham</author>
+		///<author>Celine Tran</author>
+    ///<summary> This class is used to represent a single sparrow. </summary>
     public class Sparrow: Bird
     {
-				/// <summary> Constructor invoking the bird class's constructor. </summary>
+				///<summary>Constructor invoking the bird class's constructor. </summary>
         public Sparrow():base()
         {
         }
-				/// <summary> Constructor invoking the bird class's test constructor. </summary>
+				///<summary>Constructor invoking the bird class's test constructor. </summary>
         public Sparrow(int positionVx, int positionVy, int velocityVx, int velocityVy)
         :base(positionVx,positionVy,velocityVx,velocityVy)
         {
         }
        
-        /// <value> Property <c>Rotation</c> to rotate the Sparrow to face the direction it is moving toward.
-        /// </value>
+        ///<value> Property <c>Rotation</c> to rotate the Sparrow to face the direction it is moving toward.
+        ///</value>
         public override float Rotation{
             get 
             {
@@ -27,20 +27,20 @@ namespace FlockingBackend
         }
 
 
-        /// <summary>
-        /// This method is an event handler to calculate and set amountToSteer vector using the flocking algorithm rules
-        /// by adding to amountToSteer the sum of the vectors returned by Cohesion, Avoidance and Alignment helper methods.
-        /// </summary>
-        /// <param name="sparrows">List of sparrows</param>
+        ///<summary>
+        ///This method is an event handler to calculate and set amountToSteer vector using the flocking algorithm rules
+        ///by adding to amountToSteer the sum of the vectors returned by Cohesion, Avoidance and Alignment helper methods.
+        ///</summary>
+        ///<param name="sparrows">List of sparrows</param>
         public override void CalculateBehaviour(List<Sparrow> sparrows){
         		base.amountToSteer = Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
         }
 
 
-        /// <summary>
-        /// This method is an event handler to calculate and update amountToSteer vector with the amount to steer to flee a chasing raven.
-        /// </summary>
-        /// <param name="raven">A Raven object</param>
+        ///<summary>
+        ///This method is an event handler to calculate and update amountToSteer vector with the amount to steer to flee a chasing raven.
+        ///</summary>
+        ///<param name="raven">A Raven object</param>
         public void CalculateRavenAvoidance(Raven raven)
         {
             //Add the vector returned by FleeRaven to the amountToSteer vector.
@@ -48,13 +48,13 @@ namespace FlockingBackend
         }
 
 
-        ///	<summary>
-        /// The idea of alignment is for every sparrow to align its velocity to the average of the sparrows near it.
-        /// This method takes as input a sparrow list and calculates for this Sparrow, how much it should adjust its
-        /// velocity to align itself with the nearby sparrows.
-        ///	</summary>
-				///	<param name="sparrows"> A list of sparrows. </param>
-				///	<returns> The resulting vector after alignment.</returns>
+        ///<summary>
+        ///The idea of alignment is for every sparrow to align its velocity to the average of the sparrows near it.
+        ///This method takes as input a sparrow list and calculates for this Sparrow, how much it should adjust its
+        ///velocity to align itself with the nearby sparrows.
+        ///</summary>
+				///<param name="sparrows"> A list of sparrows. </param>
+				///<returns> The resulting vector after alignment.</returns>
         public Vector2 Alignment (List<Sparrow> sparrows){
             Vector2 resultVelocity = new Vector2(0,0);
 						Vector2 emptyVector = new Vector2(0,0);
@@ -87,12 +87,12 @@ namespace FlockingBackend
 
 
 				///<summary>
-				/// Cohesion is similar to alignment except here every sparrows adjusts its position to match the average
-				/// position of the neighbouring sparrows. The algorithm is almost the same as alignment except we are 
-				/// calculating average position instead of velocity. All the other steps are the same. 
-				/// </summary>
-				///	<param name="sparrows"> A list of sparrows. </param>
-				///	<returns> The resulting vector after Cohesion.</returns>
+				///Cohesion is similar to alignment except here every sparrows adjusts its position to match the average
+				///position of the neighbouring sparrows. The algorithm is almost the same as alignment except we are 
+				///calculating average position instead of velocity. All the other steps are the same. 
+				///</summary>
+				///<param name="sparrows"> A list of sparrows. </param>
+				///<returns> The resulting vector after Cohesion.</returns>
         public Vector2 Cohesion (List<Sparrow> sparrows){
             Vector2 resultPosition = new Vector2(0,0);
 						Vector2 emptyVector = new Vector2(0,0);
@@ -126,9 +126,9 @@ namespace FlockingBackend
         }
 
 
-			///	<summary> This method allows every sparrow to try to adjust its velocity to avoid converging into the sparrows near it. </summary>
-			///	<param name="sparrows"> A list of sparrows. </param>
-			///	<returns> The resulting vector after Avoidance.</returns>
+			///<summary> This method allows every sparrow to try to adjust its velocity to avoid converging into the sparrows near it. </summary>
+			///<param name="sparrows"> A list of sparrows. </param>
+			///<returns> The resulting vector after Avoidance.</returns>
       public Vector2 Avoidance (List<Sparrow> sparrows){
 					Vector2 differencePosition = new Vector2(0,0);
 					Vector2 resultVector = new Vector2(0,0);
@@ -165,12 +165,12 @@ namespace FlockingBackend
           }
       }
 			
-        ///	<summary>
-				///	This method takes as input a Raven object and returns a
-				/// Vector2 representing the amount to steer to flee the raven.
-        ///	</summary>
-				///	<param name="raven"> The raven in question. </param>
-				///	<returns> The resulting vector after FleeRaven.</returns>
+        ///<summary>
+				///This method takes as input a Raven object and returns a
+				///Vector2 representing the amount to steer to flee the raven.
+        ///</summary>
+				///<param name="raven"> The raven in question. </param>
+				///<returns> The resulting vector after FleeRaven.</returns>
         public Vector2 FleeRaven (Raven raven){
             Vector2 resultVector = new Vector2(0,0);
             //Calculate the squared distance between this Sparrow’s position and the raven.
