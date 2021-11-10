@@ -35,6 +35,21 @@ namespace FlockingBackend
             base.amountToSteer = ChaseSparrow(sparrows);
         }
 
+				 public override void Move(){
+						//Update Velocity by adding the amountToSteer to it
+						
+						//Console.WriteLine("amount to steer vec "+ amountToSteer.Vx+", "+amountToSteer.Vy);
+						//Console.WriteLine("velocity to steer vec "+ Velocity.Vx+", "+Velocity.Vy);
+						this.Velocity = amountToSteer + this.Velocity;
+						//Console.WriteLine("position: "+Position.Vx+","+Position.Vy);
+            this.Position = this.Velocity + this.Position;
+						//Console.WriteLine("position add velo "+ Position.Vx+", "+Position.Vy);
+						this.Velocity = Vector2.NormalizeVector(this.Velocity)*World.MaxSpeed;	
+
+            AppearOnOppositeSide();
+            
+        }
+
 
         ///<summary> This method is a private helper methods to implement chase sparrows. </summary>
         ///<param name="sparrows">List of sparrows</param>
@@ -42,11 +57,10 @@ namespace FlockingBackend
           Sparrow sparrowNearest = null;
 					Vector2 resultVector = new Vector2(0,0);
           Console.WriteLine("Inside chaseSpaerow Raven!!!!");
-          //Set the amountToSteer vector with the vector returned by the ChaseSparrow.
           foreach(Sparrow sparrow in sparrows){
             var distanceSquared = Vector2.DistanceSquared(this.Position, sparrow.Position);
             //Check if the squared distance calculated in the previous step is less than the squared avoidance radius 	
-            if (distanceSquared < Math.Pow(World.AvoidanceRadius,2)  && distanceSquared !=0){  
+            if (distanceSquared < World.AvoidanceRadius  && distanceSquared !=0){  
               //set that sparrow as the nearest to the raven.
               sparrowNearest = sparrow; 
             }
