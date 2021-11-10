@@ -136,9 +136,9 @@ namespace FlockingUnitTest
 						//Arrange 
 						List<Sparrow> sparrows = new List<Sparrow>();
 						Sparrow sparrow1 = new Sparrow(2,4,5,6);
-						Raven raven = new Raven(3,4,5,6);
-						float expX = -4;
-							float expY = 0f;
+						Raven raven = new Raven(10,45,1,6);
+						float expX = -0.766f;
+						float expY = -3.925f;
 			
 						//Act
 						Vector2 result = sparrow1.FleeRaven(raven);
