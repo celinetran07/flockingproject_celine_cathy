@@ -151,6 +151,23 @@ namespace FlockingUnitTest
 		}
 
 		[TestMethod]
+      	public void  TestFleeRavenReturnsDefaultVector()
+        {  
+			List<Sparrow> sparrows = new List<Sparrow>();
+			Sparrow sparrow1 = new Sparrow(2,4,5,6);
+			Raven raven = new Raven(300,400,500,600);
+			float expX = 0f;
+       		float expY = 0f;
+	
+			//Act
+ 			Vector2 result = sparrow1.FleeRaven(raven);
+	
+			//Assert
+			Assert.AreEqual(expX, result.Vx, 0.01);
+			Assert.AreEqual(expY, result.Vy, 0.01);
+		}
+
+		[TestMethod]
       	public void  TestCalculateBehaviour()
         {  
 			Console.WriteLine();
