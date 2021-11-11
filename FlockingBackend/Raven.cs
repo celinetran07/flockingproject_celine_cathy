@@ -69,14 +69,14 @@ namespace FlockingBackend
               //set that sparrow as the nearest to the raven.
               sparrowNearest = sparrow; 
             }
+          }
+						
             //If there is a sparrow near to the raven
             //Else, just return the default vector 
 						if(sparrowNearest != null){
 							resultVector = sparrowNearest.Position - this.Position;
 							resultVector = Vector2.NormalizeVector(resultVector)*World.MaxSpeed;	
             	}
-						}
-						
             Console.WriteLine("Inside chaseSpaerow Raven resulttttt!!!! " +resultVector.Vx+", "+resultVector.Vy);
             return resultVector;
       
