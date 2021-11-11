@@ -47,25 +47,25 @@ namespace FlockingBackend
 		}
 
 		///<summary>Method that overloads the divide operator.</summary>
-        ///<param name="a"> The first vector. </param>
-		///<param name="b"> The second vector. </param>
+        ///<param name="a"> The first Vector2 value </param>
+		///<param name="floatNum"> float value </param>
 		///<returns> The resulting vector from the devide operation.</returns>
-		public static Vector2 operator /(Vector2 a, float b){
+		public static Vector2 operator /(Vector2 a, float floatNum){
 			float x,y;
-			x = a.Vx / b;
-			y = a.Vy / b;
+			x = a.Vx / floatNum;
+			y = a.Vy / floatNum;
 			return new Vector2(x,y); 
 		}
 
 
 		///<summary>Method that overloads the multiply operator.</summary>
-        ///<param name="a"> The first vector. </param>
-		///<param name="b"> The second vector. </param>
+        ///<param name="a"> Vector2 value </param>
+		///<param name="floatNum">float value</param>
 		///<returns> The resulting vector from the multiply operation.</returns>
-		public static Vector2 operator *(Vector2 a, float b){
+		public static Vector2 operator *(Vector2 a, float floatNum){
 			float x,y;
-			x = a.Vx * b;
-			y = a.Vy * b;
+			x = a.Vx * floatNum;
+			y = a.Vy * floatNum;
 			return new Vector2(x,y); 
 		}
 
@@ -73,7 +73,7 @@ namespace FlockingBackend
 		///<summary> 
 		///A static DistanceSquared method that takes two Vectors as input and returns a float 
 		///representing the squared distance between the two Vectors.</summary>
-    	///<param name="a"> The first vector. </param>
+    	///<param name="a">Vector2 value </param>
 		///<param name="b"> The second vector. </param>
 		///<returns> The resulting vector from the plus operation.</returns>
 		public static float DistanceSquared(Vector2 a, Vector2 b){

@@ -57,7 +57,7 @@ namespace FlockingBackend
 
         ///<summary> This method is a private helper methods to implement chase sparrows. </summary>
         ///<param name="sparrows">List of sparrows</param>
-        private Vector2 ChaseSparrow (List<Sparrow> sparrows){
+        public Vector2 ChaseSparrow (List<Sparrow> sparrows){
           Sparrow sparrowNearest = null;
 					Vector2 resultVector = new Vector2(0,0);
           Console.WriteLine("Inside chaseSpaerow Raven!!!!");
