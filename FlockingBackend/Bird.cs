@@ -76,17 +76,9 @@ namespace FlockingBackend
         ///</summary>
         public virtual void Move(){
 						//Update Velocity by adding the amountToSteer to it
-						
-						//Console.WriteLine("amount to steer vec "+ amountToSteer.Vx+", "+amountToSteer.Vy);
-						//Console.WriteLine("velocity to steer vec "+ Velocity.Vx+", "+Velocity.Vy);
 						this.Velocity = amountToSteer + this.Velocity;
-						//Console.WriteLine("position: "+Position.Vx+","+Position.Vy);
             this.Position = this.Velocity + this.Position;
-						//Console.WriteLine("position add velo "+ Position.Vx+", "+Position.Vy);
-
-            AppearOnOppositeSide();
-            
+            AppearOnOppositeSide(); 
         }
-
     }
 }
