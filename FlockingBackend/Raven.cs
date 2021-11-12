@@ -60,8 +60,6 @@ namespace FlockingBackend
         public Vector2 ChaseSparrow (List<Sparrow> sparrows){
           Sparrow sparrowNearest = null;
 					Vector2 resultVector = new Vector2(0,0);
-          Console.WriteLine("Inside chaseSpaerow Raven!!!!");
-          //Set the amountToSteer vector with the vector returned by the ChaseSparrow.
           foreach(Sparrow sparrow in sparrows){
             var distanceSquared = Vector2.DistanceSquared(this.Position, sparrow.Position);
             //Check if the squared distance calculated in the previous step is less than the squared avoidance radius 	
@@ -79,7 +77,6 @@ namespace FlockingBackend
             	}
             Console.WriteLine("Inside chaseSpaerow Raven resulttttt!!!! " +resultVector.Vx+", "+resultVector.Vy);
             return resultVector;
-      
         }
     }
 }
