@@ -7,6 +7,7 @@ namespace FlockingBackend
     ///<summary> This class is used to represent a single sparrow. </summary>
     public class Sparrow: Bird
     {
+      Vector2 ex=new Vector2();
 				///<summary>Constructor invoking the bird class's constructor. </summary>
         public Sparrow():base()
         {
@@ -33,7 +34,8 @@ namespace FlockingBackend
         ///</summary>
         ///<param name="sparrows">List of sparrows</param>
         public override void CalculateBehaviour(List<Sparrow> sparrows){
-        		base.amountToSteer = Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
+        		this.amountToSteer = Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
+            //ex=Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);;
         }
 
 
@@ -43,10 +45,15 @@ namespace FlockingBackend
         ///<param name="raven">A Raven object</param>
         public void CalculateRavenAvoidance(Raven raven)
         {
-						Vector2 e = FleeRaven(raven);
-						Console.WriteLine("Inside the calculateRavenAvoidance: "+e.Vx+ " "+ e.Vy);
+						//Vector2 e = FleeRaven(raven);
+						//Console.WriteLine("Inside the calculateRavenAvoidance: "+e.Vx+ " "+ e.Vy);
             //Add the vector returned by FleeRaven to the amountToSteer vector.
-            base.amountToSteer += FleeRaven(raven);
+             Console.WriteLine("========");
+            Console.WriteLine("Before Add fleeRaven to amounToSteer: "+amountToSteer.Vx + " "+amountToSteer.Vy);
+            this.amountToSteer += FleeRaven(raven);
+            //ex+=FleeRaven(raven);
+            Console.WriteLine("Add fleeRaven to amounToSteer: "+amountToSteer.Vx + " "+amountToSteer.Vy);
+
         }
 
 
@@ -179,7 +186,7 @@ namespace FlockingBackend
             //Calculate the squared distance between this Sparrow’s position and the raven.
             var distanceSquared = Vector2.DistanceSquared(this.Position,raven.Position);
             //If the calculated squared distance is less than the squared avoidance radius, 
-            if ((distanceSquared < World.AvoidanceRadius * World.AvoidanceRadius) && (distanceSquared != 0)){
+            if ((distanceSquared < World.AvoidanceRadius * World.AvoidanceRadius)&& (distanceSquared != 0)){
 							Console.WriteLine("Inside the fleeraven IF!! ");
                 //calculate the difference between the two positions 
                 resultVector = this.Position - raven.Position;
