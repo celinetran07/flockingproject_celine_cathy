@@ -34,6 +34,8 @@ namespace FlockingBackend
             float randVelocityVx=rnd.Next(-1 * World.MaxSpeed, 5);
             float randVelocityVy=rnd.Next(-1 * World.MaxSpeed, 5);
             this.Velocity=new Vector2(randVelocityVx,randVelocityVy);
+						//Initialize all the remaining Vector2 fields to default values i.e.(0,0)
+						this.amountToSteer = new Vector2(0,0);
         }
 
 
@@ -76,8 +78,8 @@ namespace FlockingBackend
         ///</summary>
         public virtual void Move(){
 						//Update Velocity by adding the amountToSteer to it
-						this.Velocity = amountToSteer + this.Velocity;
-            this.Position = this.Velocity + this.Position;
+						this.Velocity += amountToSteer;
+            this.Position += this.Velocity;
             AppearOnOppositeSide(); 
         }
     }
