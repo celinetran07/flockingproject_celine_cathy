@@ -35,11 +35,21 @@ namespace FlockingBackend
             base.amountToSteer = ChaseSparrow(sparrows);
         }
 
-				 public override void Move(){
+        ///<summary>
+        ///This method is the event handler which applies the amountToSteer calculated.
+        ///It updates Velocity by adding the amountToSteer to it, updates position by adding velocity to it.
+        ///Also, it should make sure the sparrow doesn't fly "outside" the edge by calling AppearOnOppositeSide method
+        ///</summary>
+        public override void Move(){
 						//Update Velocity by adding the amountToSteer to it
+						
+						//Console.WriteLine("amount to steer vec "+ amountToSteer.Vx+", "+amountToSteer.Vy);
+						//Console.WriteLine("velocity to steer vec "+ Velocity.Vx+", "+Velocity.Vy);
 						this.Velocity = amountToSteer + this.Velocity;
+						//Console.WriteLine("position: "+Position.Vx+","+Position.Vy);
             this.Position = this.Velocity + this.Position;
-						this.Velocity = Vector2.NormalizeVector(this.Velocity)*World.MaxSpeed;	
+					  this.Velocity=Vector2.NormalizeVector(this.Velocity)*World.MaxSpeed;	
+
             AppearOnOppositeSide();
             
         }
@@ -47,7 +57,7 @@ namespace FlockingBackend
 
         ///<summary> This method is a private helper methods to implement chase sparrows. </summary>
         ///<param name="sparrows">List of sparrows</param>
-        private Vector2 ChaseSparrow (List<Sparrow> sparrows){
+        public Vector2 ChaseSparrow (List<Sparrow> sparrows){
           Sparrow sparrowNearest = null;
 					Vector2 resultVector = new Vector2(0,0);
           foreach(Sparrow sparrow in sparrows){
@@ -57,13 +67,15 @@ namespace FlockingBackend
               //set that sparrow as the nearest to the raven.
               sparrowNearest = sparrow; 
             }
-					}
-						//If there is a sparrow near to the raven
+          }
+						
+            //If there is a sparrow near to the raven
             //Else, just return the default vector 
 						if(sparrowNearest != null){
 							resultVector = sparrowNearest.Position - this.Position;
 							resultVector = Vector2.NormalizeVector(resultVector)*World.MaxSpeed;	
-            }
+            	}
+            Console.WriteLine("Inside chaseSpaerow Raven resulttttt!!!! " +resultVector.Vx+", "+resultVector.Vy);
             return resultVector;
         }
     }
