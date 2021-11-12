@@ -47,7 +47,7 @@ namespace FlockingBackend
 		}
 
 		///<summary>Method that overloads the divide operator.</summary>
-        ///<param name="a"> The first Vector2 value </param>
+    ///<param name="a"> The first Vector2 value </param>
 		///<param name="floatNum"> float value </param>
 		///<returns> The resulting vector from the devide operation.</returns>
 		public static Vector2 operator /(Vector2 a, float floatNum){
@@ -58,8 +58,8 @@ namespace FlockingBackend
 		}
 
 
-		///<summary>Method that overloads the multiply operator.</summary>
-        ///<param name="a"> Vector2 value </param>
+		///<summary>Method that overloads the multiply operator. Multiplies vector and float</summary>
+    ///<param name="a"> Vector2 value </param>
 		///<param name="floatNum">float value</param>
 		///<returns> The resulting vector from the multiply operation.</returns>
 		public static Vector2 operator *(Vector2 a, float floatNum){
@@ -69,11 +69,22 @@ namespace FlockingBackend
 			return new Vector2(x,y); 
 		}
 
+		///<summary>Method that overloads the multiply operator. Multiplies 2 vectors </summary>
+    ///<param name="a">First Vector2 value </param>
+		///<param name="b">Second Vector2 value </param>
+		///<returns> The resulting vector from the multiply operation.</returns>
+		public static Vector2 operator *(Vector2 a, Vector2 b){
+			float x,y;
+			x = a.Vx * b.Vx;
+			y = a.Vy * b.Vy;
+			return new Vector2(x,y); 
+		}
+
 
 		///<summary> 
 		///A static DistanceSquared method that takes two Vectors as input and returns a float 
 		///representing the squared distance between the two Vectors.</summary>
-    	///<param name="a">Vector2 value </param>
+    ///<param name="a">Vector2 value </param>
 		///<param name="b"> The second vector. </param>
 		///<returns> The resulting vector from the plus operation.</returns>
 		public static float DistanceSquared(Vector2 a, Vector2 b){
@@ -85,7 +96,7 @@ namespace FlockingBackend
 		///<summary> 
 		///A static Normalize method that takes a Vector and returns a new Vector which is normalized.
 		///Normalizing a vector means persevering the direction while making the magnitude 1.</summary>
-    	///<param name="vector"> The vector in question. </param>
+    ///<param name="vector"> The vector in question. </param>
 		///<returns>A new Vector which is normalized.</returns>
 		public static Vector2 NormalizeVector(Vector2 vector){
 			float magnitude = (float)Math.Sqrt((vector.Vx*vector.Vx) + (vector.Vy*vector.Vy));
