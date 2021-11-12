@@ -33,7 +33,7 @@ namespace FlockingBackend
         ///</summary>
         ///<param name="sparrows">List of sparrows</param>
         public override void CalculateBehaviour(List<Sparrow> sparrows){
-        		base.amountToSteer = Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
+        		this.amountToSteer = Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
         }
 
 
@@ -44,7 +44,7 @@ namespace FlockingBackend
         public void CalculateRavenAvoidance(Raven raven)
         {
             //Add the vector returned by FleeRaven to the amountToSteer vector.
-            base.amountToSteer += FleeRaven(raven);
+            this.amountToSteer += FleeRaven(raven);
         }
 
 

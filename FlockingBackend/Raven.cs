@@ -60,22 +60,30 @@ namespace FlockingBackend
         public Vector2 ChaseSparrow (List<Sparrow> sparrows){
           Sparrow sparrowNearest = null;
 					Vector2 resultVector = new Vector2(0,0);
+					float lastDistanceSquared = 0 ;
           foreach(Sparrow sparrow in sparrows){
-            var distanceSquared = Vector2.DistanceSquared(this.Position, sparrow.Position);
+            float distanceSquared = Vector2.DistanceSquared(this.Position, sparrow.Position);
             //Check if the squared distance calculated in the previous step is less than the squared avoidance radius 	
             if (distanceSquared < Math.Pow(World.AvoidanceRadius,2)  && distanceSquared !=0){  
-              //set that sparrow as the nearest to the raven.
-              sparrowNearest = sparrow; 
+								if(lastDistanceSquared == 0 ){
+										lastDistanceSquared = distanceSquared;
+										sparrowNearest = sparrow; 
+								}
+								//if current distance is closer than last distance 
+								if(lastDistanceSquared>distanceSquared){
+									lastDistanceSquared = distanceSquared;
+									//set that current sparrow as the nearest to the raven.
+              		sparrowNearest = sparrow; 
+								
+							}
             }
-          }
-						
+						}
             //If there is a sparrow near to the raven
             //Else, just return the default vector 
 						if(sparrowNearest != null){
 							resultVector = sparrowNearest.Position - this.Position;
 							resultVector = Vector2.NormalizeVector(resultVector)*World.MaxSpeed;	
             	}
-            Console.WriteLine("Inside chaseSpaerow Raven resulttttt!!!! " +resultVector.Vx+", "+resultVector.Vy);
             return resultVector;
         }
     }
