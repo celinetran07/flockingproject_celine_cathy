@@ -26,7 +26,7 @@ namespace FlockingUnitTest
 			//Assert
 			Assert.AreEqual(expX, result.Vx, 0.01);
 			Assert.AreEqual(expY, result.Vy, 0.01);		
-			} 
+		} 
 
 
 		[TestMethod]

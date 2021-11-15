@@ -5,7 +5,7 @@ namespace FlockingUnitTest
     [TestClass]
     public class Vector2Test
     {
-			 [TestMethod]
+		[TestMethod]
         public void TestAddingOperator()
         {
             Vector2 actual;
@@ -15,10 +15,10 @@ namespace FlockingUnitTest
             Vector2 c = a + b;
             actual = c;
 
-        Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
-				}
+            Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
+		}
 
-				 [TestMethod]
+		[TestMethod]
         public void TestMinusOperator()
         {
             Vector2 actual;
@@ -28,8 +28,8 @@ namespace FlockingUnitTest
             Vector2 c = a - b;
             actual = c;
 
-        Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
-				}
+            Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
+		}
 
 
         [TestMethod]
@@ -42,11 +42,11 @@ namespace FlockingUnitTest
             Vector2 c = a / b;
             actual = c;
 
-        Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
+            Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
 
         }
 
- 				[TestMethod]
+ 		[TestMethod]
         public void TestMultiplyOperator()
         {
             Vector2 actual;
@@ -56,11 +56,11 @@ namespace FlockingUnitTest
             Vector2 c = a * b;
             actual = c;
 
-        Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
+            Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
 
         }
 
-				[TestMethod]
+		[TestMethod]
         public void TestDistanceSquaredOperator()
         {
             float actual;
@@ -70,11 +70,11 @@ namespace FlockingUnitTest
             float c = Vector2.DistanceSquared(a,b);
             actual = c;
 
-        Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
+            Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
 
         }
 
-				[TestMethod]
+		[TestMethod]
         public void TestNormalizerOperator()
         {
             Vector2 actual;
@@ -83,7 +83,7 @@ namespace FlockingUnitTest
             Vector2 c = Vector2.NormalizeVector(a);
             actual = c;
 
-        Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
+            Assert.AreEqual(expected,actual,"There was an error. Actual result does not match expected result.");
 
         }
 				
