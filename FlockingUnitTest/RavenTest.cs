@@ -13,14 +13,14 @@ namespace FlockingUnitTest
        {
             Raven raven=new Raven(3,4,5,6);
 			List<Sparrow> sparrows = new List<Sparrow>();
-			Sparrow sparrow1 = new Sparrow(2,4,5,6);
-			Sparrow sparrow2 = new Sparrow(28,4,5,6);
+			Sparrow sparrow1 = new Sparrow(28,4,5,6);
+			Sparrow sparrow2 = new Sparrow(2,4,5,6);
 			Sparrow sparrow3 = new Sparrow(20,3,4,6);
 			sparrows.Add(sparrow1);
 			sparrows.Add(sparrow2);
 			sparrows.Add(sparrow3);
 			float expX = -4;
-       		float expY = -4;
+       		float expY = 0;
 	
 			//Act
  			Vector2 result = raven.ChaseSparrow(sparrows);
