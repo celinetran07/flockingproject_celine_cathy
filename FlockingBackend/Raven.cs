@@ -32,7 +32,7 @@ namespace FlockingBackend
         ///<param name="sparrows">List of sparrows</param>
         public override void CalculateBehaviour(List<Sparrow> sparrows) 
         {
-            base.amountToSteer = ChaseSparrow(sparrows);
+            this.amountToSteer = ChaseSparrow(sparrows);
         }
 
         ///<summary>
@@ -53,7 +53,7 @@ namespace FlockingBackend
             AppearOnOppositeSide();
             
         }
-
+				
 
         ///<summary> This method is a private helper methods to implement chase sparrows. </summary>
         ///<param name="sparrows">List of sparrows</param>
