@@ -11,6 +11,7 @@ namespace FlockingBackend
         public Sparrow():base()
         {
         }
+				
 				///<summary>Constructor invoking the bird class's test constructor. </summary>
         public Sparrow(int positionVx, int positionVy, int velocityVx, int velocityVy)
         :base(positionVx,positionVy,velocityVx,velocityVy)
@@ -25,7 +26,6 @@ namespace FlockingBackend
                 return (float)Math.Atan2(this.Velocity.Vy, this.Velocity.Vx); 
             }
         }
-
 
         ///<summary>
         ///This method is an event handler to calculate and set amountToSteer vector using the flocking algorithm rules
