@@ -59,7 +59,8 @@ namespace FlockingBackend
     ///The list is populated with Sparrows at random position
     ///</summary>
     public World(){
-      Random rnd = new Random();
+      //Random rnd = new Random();
+      //Initialize Flock object
       flockObj=new Flock();
       
       //The list should be populated with Sparrows at random positions on the screen
@@ -70,7 +71,7 @@ namespace FlockingBackend
       }
 
       //Each Sparrow in the list must also subscribe to the Flock by calling the Flock’s Subscribe method with the 3 event handler methods of the Sparrow class
-      foreach(var sparrow in SparrowListObj){
+      foreach(Sparrow sparrow in SparrowListObj){
         flockObj.Subscribe(sparrow.CalculateBehaviour,sparrow.Move,sparrow.CalculateRavenAvoidance);
       }
 			
