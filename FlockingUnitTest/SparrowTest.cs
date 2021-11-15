@@ -150,6 +150,7 @@ namespace FlockingUnitTest
 		[TestMethod]
 		public void  TestFleeRavenReturnsDefaultVector()
 		{  
+			//Arrange 
 			List<Sparrow> sparrows = new List<Sparrow>();
 			Sparrow sparrow1 = new Sparrow(2,4,5,6);
 			Raven raven = new Raven(300,400,500,600);
