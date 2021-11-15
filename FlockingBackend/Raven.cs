@@ -42,12 +42,9 @@ namespace FlockingBackend
         ///</summary>
         public override void Move(){
 						//Update Velocity by adding the amountToSteer to it
-						
-						//Console.WriteLine("amount to steer vec "+ amountToSteer.Vx+", "+amountToSteer.Vy);
-						//Console.WriteLine("velocity to steer vec "+ Velocity.Vx+", "+Velocity.Vy);
 						this.Velocity = amountToSteer + this.Velocity;
-						//Console.WriteLine("position: "+Position.Vx+","+Position.Vy);
             this.Position = this.Velocity + this.Position;
+            //normalize the velocity
 					  this.Velocity=Vector2.NormalizeVector(this.Velocity)*World.MaxSpeed;	
 
             AppearOnOppositeSide();
@@ -108,7 +105,6 @@ namespace FlockingBackend
 							resultVector = sparrowNearest.Position - this.Position;
 							resultVector = Vector2.NormalizeVector(resultVector)*World.MaxSpeed;	
             	}
-            Console.WriteLine("Inside chaseSpaerow Raven resulttttt!!!! " +resultVector.Vx+", "+resultVector.Vy);
             return resultVector;
         }
     }
