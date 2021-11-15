@@ -1,29 +1,21 @@
 using FlockingBackend;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Audio;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using Microsoft.Xna.Framework.Media;
 
 namespace FlockingSimulation{
 
-    ///<summary>
-    ///This class is responsible for displaying the raven
-    ///</summary>
+    ///<summary>This class is responsible for displaying the raven</summary>
     ///<author>Cathy Tham</author>
     public class RavenSprite:DrawableGameComponent{
         private int originOfRotation=10;
-	    //to render
+	    	//to render
         private SpriteBatch spriteBatch;
         private Texture2D ravenTexture;
         private Game1 game;
 
         private Raven ravenObj;
 
-        ///<summary>
-        ///This constructor initialize new Game1 and Raven objects to run the game
-        ///</summary>
+        ///<summary>This constructor initialize new Game1 and Raven objects to run the game</summary>
         ///<param name="game)">Game1, game class of the game</param> 
         ///<param name="ravenObj)">Raven, a raven object</param>
         public RavenSprite(Game1 game, Raven ravenObj): base(game)
@@ -33,18 +25,14 @@ namespace FlockingSimulation{
             this.ravenObj=ravenObj;
         }
 
-        ///<summary>
-        ///Initialize() is used to initialize 
-        ///</summary>
+        ///<summary>Initialize() is used to initialize </summary>
         public override void Initialize()
         { 
             // TODO: Add your initialization logic here   
             base.Initialize();
         }
 
-        ///<summary>
-        ///LoadContent() loads all the textures
-        ///</summary>
+        ///<summary>LoadContent() loads all the textures</summary>
         protected override void LoadContent()
         {
             spriteBatch = new SpriteBatch(GraphicsDevice);
@@ -54,9 +42,7 @@ namespace FlockingSimulation{
             base.LoadContent();
         }
 
-        ///<summary>
-        ///Update() updates the game
-        ///</summary>
+        ///<summary>Update() updates the game</summary>
         ///<param name="gameTime)">GameTime of the game</param> 
         public override void Update(GameTime gameTime)
         {  
@@ -64,9 +50,7 @@ namespace FlockingSimulation{
           base.Update(gameTime);
         }
 
-        ///<summary>
-        ///Draw() used to draw the raven to the window
-        ///</summary>
+        ///<summary>Draw() used to draw the raven to the window</summary>
         ///<param name="gameTime)">GameTime of the game</param>
         public override void Draw(GameTime gameTime)
         { 
