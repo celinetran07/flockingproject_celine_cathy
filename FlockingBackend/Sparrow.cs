@@ -11,6 +11,7 @@ namespace FlockingBackend
         public Sparrow():base()
         {
         }
+				
 				///<summary>Constructor invoking the bird class's test constructor. </summary>
         public Sparrow(int positionVx, int positionVy, int velocityVx, int velocityVy)
         :base(positionVx,positionVy,velocityVx,velocityVy)
@@ -25,7 +26,6 @@ namespace FlockingBackend
                 return (float)Math.Atan2(this.Velocity.Vy, this.Velocity.Vx); 
             }
         }
-
 
         ///<summary>
         ///This method is an event handler to calculate and set amountToSteer vector using the flocking algorithm rules
@@ -43,8 +43,8 @@ namespace FlockingBackend
         ///<param name="raven">A Raven object</param>
         public void CalculateRavenAvoidance(Raven raven)
         {
+            //Add the vector returned by FleeRaven to the amountToSteer vector.
             this.amountToSteer += FleeRaven(raven);
-
         }
 
 
@@ -176,7 +176,7 @@ namespace FlockingBackend
             //Calculate the squared distance between this Sparrow’s position and the raven.
             var distanceSquared = Vector2.DistanceSquared(this.Position,raven.Position);
             //If the calculated squared distance is less than the squared avoidance radius, 
-            if ((distanceSquared < World.AvoidanceRadius * World.AvoidanceRadius)&& (distanceSquared != 0)){
+            if ((distanceSquared < World.AvoidanceRadius * World.AvoidanceRadius) && (distanceSquared != 0)){
                 //calculate the difference between the two positions 
                 resultVector = this.Position - raven.Position;
                 //Divide the difference by the distance.

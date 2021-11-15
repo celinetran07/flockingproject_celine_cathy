@@ -1,17 +1,11 @@
 using FlockingBackend;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Audio;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using Microsoft.Xna.Framework.Media;
 using System.Collections.Generic ;
 
 namespace FlockingSimulation{
 
-    ///<summary>
-    ///This class is responsible for displaying all the sparrows
-    ///</summary>
+    ///<summary>This class is responsible for displaying all the sparrows</summary>
     ///<author>Cathy Tham</author>
     public class SparrowFlockSprite:DrawableGameComponent{
 	    private int originOfRotation=10;
@@ -33,18 +27,14 @@ namespace FlockingSimulation{
             this.sparrowListObj=sparrowListObj;
         }
 
-        ///<summary>
-        ///Initialize()  is used to initialize 
-        ///</summary>
+        ///<summary>Initialize()  is used to initialize</summary>
         public override void Initialize()
         { 
             // TODO: Add your initialization logic here   
             base.Initialize();
         }
 
-        ///<summary>
-        ///LoadContent() loads all the textures
-        ///</summary>
+        ///<summary>LoadContent() loads all the textures</summary>
         protected override void LoadContent()
         {
             spriteBatch = new SpriteBatch(GraphicsDevice);
@@ -54,9 +44,7 @@ namespace FlockingSimulation{
             base.LoadContent();
         }
 
-        ///<summary>
-        ///Update() updates the game
-        ///</summary>
+        ///<summary>Update() updates the game</summary>
         ///<param name="gameTime)">GameTime of the game</param> 
         public override void Update(GameTime gameTime)
         {  
@@ -64,9 +52,7 @@ namespace FlockingSimulation{
           base.Update(gameTime);
         }
 
-        ///<summary>
-        ///Draw() used to draw the sparrows to the game
-        ///</summary>
+        ///<summary>Draw() used to draw the sparrows to the game</summary>
         ///<param name="gameTime)">GameTime of the game</param>
         public override void Draw(GameTime gameTime)
         { 
