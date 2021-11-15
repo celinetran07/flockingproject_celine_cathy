@@ -34,6 +34,7 @@ namespace FlockingBackend
             float randVelocityVx=rnd.Next(-1 * World.MaxSpeed, 5);
             float randVelocityVy=rnd.Next(-1 * World.MaxSpeed, 5);
             this.Velocity=new Vector2(randVelocityVx,randVelocityVy);
+            this.amountToSteer=new Vector2(0,0);
         }
 
 

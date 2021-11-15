@@ -33,7 +33,7 @@ namespace FlockingBackend
         ///</summary>
         ///<param name="sparrows">List of sparrows</param>
         public override void CalculateBehaviour(List<Sparrow> sparrows){
-        		base.amountToSteer = Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
+        		this.amountToSteer = Alignment(sparrows) + Cohesion(sparrows) + Avoidance(sparrows);
         }
 
 
@@ -43,10 +43,8 @@ namespace FlockingBackend
         ///<param name="raven">A Raven object</param>
         public void CalculateRavenAvoidance(Raven raven)
         {
-						Vector2 e = FleeRaven(raven);
-						Console.WriteLine("Inside the calculateRavenAvoidance: "+e.Vx+ " "+ e.Vy);
-            //Add the vector returned by FleeRaven to the amountToSteer vector.
-            base.amountToSteer += FleeRaven(raven);
+            this.amountToSteer += FleeRaven(raven);
+
         }
 
 
@@ -174,22 +172,18 @@ namespace FlockingBackend
 				///<param name="raven"> The raven in question. </param>
 				///<returns> The resulting vector after FleeRaven.</returns>
         public Vector2 FleeRaven (Raven raven){
-					Console.WriteLine("Inside the fleeraven!! ");
             Vector2 resultVector = new Vector2(0,0);
             //Calculate the squared distance between this Sparrow’s position and the raven.
             var distanceSquared = Vector2.DistanceSquared(this.Position,raven.Position);
             //If the calculated squared distance is less than the squared avoidance radius, 
-            if ((distanceSquared < World.AvoidanceRadius * World.AvoidanceRadius) && (distanceSquared != 0)){
-							Console.WriteLine("Inside the fleeraven IF!! ");
+            if ((distanceSquared < World.AvoidanceRadius * World.AvoidanceRadius)&& (distanceSquared != 0)){
                 //calculate the difference between the two positions 
                 resultVector = this.Position - raven.Position;
                 //Divide the difference by the distance.
 								resultVector = resultVector / distanceSquared;
 								//Normalize the difference just calculated and multiply by Max speed.
                 resultVector = Vector2.NormalizeVector(resultVector) * World.MaxSpeed;
-								Console.WriteLine("Inside the fleeraven inside the loop: "+resultVector.Vx +" "+ resultVector.Vy);
             }
-						Console.WriteLine("Inside the fleeraven: "+resultVector.Vx +" "+ resultVector.Vy);
 						//returns vector that is set to default 0,0
 						return resultVector;
         } 

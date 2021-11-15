@@ -16,8 +16,9 @@ namespace FlockingBackend {
 						//raven.Move();
 						//sparrow.CalculateRavenAvoidance(raven);
 				}
+				sparrow.CalculateBehaviour(ls);
 				sparrow.CalculateRavenAvoidance(raven);
-				raven.CalculateBehaviour(ls);
+				//raven.CalculateBehaviour(ls);
 			
 			}
 		}
