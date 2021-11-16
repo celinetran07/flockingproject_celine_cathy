@@ -31,10 +31,12 @@ namespace FlockingBackend
             float randPositionVx = rnd.Next(0, World.Width);
             float randPositionVy = rnd.Next(0, World.Height);
             this.Position = new Vector2(randPositionVx, randPositionVy);
+
             //Initialize the velocity vector to a random value in the range of -4 to 4
             float randVelocityVx = rnd.Next(-1 * World.MaxSpeed, World.MaxSpeed);
             float randVelocityVy = rnd.Next(-1 * World.MaxSpeed, World.MaxSpeed);
             this.Velocity = new Vector2(randVelocityVx, randVelocityVy);
+            
             //Initialize all the remaining Vector2 fields to default values i.e.(0,0)
             this.amountToSteer = new Vector2(0, 0);
         }

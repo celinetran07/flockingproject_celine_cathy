@@ -65,7 +65,7 @@ namespace FlockingBackend
             foreach (Sparrow sparrow in sparrows)
             {
                 //Check if the squared distance is less than the squared neighbour radius
-                var distanceSquared = Vector2.DistanceSquared(this.Position, sparrow.Position);
+                float distanceSquared = Vector2.DistanceSquared(this.Position, sparrow.Position);
                 if ((distanceSquared < Math.Pow(World.NeighbourRadius, 2)) && (distanceSquared != 0) && (this != sparrow))
                 {
                     //add sparrow’s velocity to the result vector.
@@ -109,7 +109,7 @@ namespace FlockingBackend
             foreach (Sparrow sparrow in sparrows)
             {
                 //Check if the squared distance is less than the squared neighbour radius
-                var distanceSquared = Vector2.DistanceSquared(this.Position, sparrow.Position);
+                float distanceSquared = Vector2.DistanceSquared(this.Position, sparrow.Position);
                 if ((distanceSquared < Math.Pow(World.NeighbourRadius, 2)) && (distanceSquared != 0) && (this != sparrow))
                 {
                     resultPosition += sparrow.Position;
@@ -151,7 +151,7 @@ namespace FlockingBackend
             foreach (Sparrow sparrow in sparrows)
             {
                 //Check if the squared distance is less than the squared neighbour radius and the sparrow is not itself
-                var distanceSquared = Vector2.DistanceSquared(this.Position, sparrow.Position);
+                float distanceSquared = Vector2.DistanceSquared(this.Position, sparrow.Position);
                 if ((distanceSquared < Math.Pow(World.AvoidanceRadius, 2)) && (distanceSquared != 0) && (this != sparrow))
                 {
                     //calculate the difference between the two positions by subtracting the other sparrow’s position from this sparrow’s position.
@@ -192,7 +192,7 @@ namespace FlockingBackend
         {
             Vector2 resultVector = new Vector2(0, 0);
             //Calculate the squared distance between this Sparrow’s position and the raven.
-            var distanceSquared = Vector2.DistanceSquared(this.Position, raven.Position);
+            float distanceSquared = Vector2.DistanceSquared(this.Position, raven.Position);
             //If the calculated squared distance is less than the squared avoidance radius, 
             if (distanceSquared < Math.Pow(World.AvoidanceRadius, 2) && (distanceSquared != 0))
             {
