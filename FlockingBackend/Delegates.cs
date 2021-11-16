@@ -1,8 +1,8 @@
-using System.Collections.Generic ;
+using System.Collections.Generic;
 
 namespace FlockingBackend
-{		
-		///<author>Cathy Tham</author>
+{
+    ///<author>Cathy Tham</author>
     ///<summary> File that declares list of delegates that will be used to subscribe the sparrows/raven to the flock. 
     ///</summary>
 

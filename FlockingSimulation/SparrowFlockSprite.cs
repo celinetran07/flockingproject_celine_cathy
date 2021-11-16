@@ -1,14 +1,16 @@
 using FlockingBackend;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Collections.Generic ;
+using System.Collections.Generic;
 
-namespace FlockingSimulation{
+namespace FlockingSimulation
+{
 
     ///<summary>This class is responsible for displaying all the sparrows</summary>
     ///<author>Cathy Tham</author>
-    public class SparrowFlockSprite:DrawableGameComponent{
-	    private int originOfRotation=10;
+    public class SparrowFlockSprite : DrawableGameComponent
+    {
+        private int originOfRotation = 10;
         private SpriteBatch spriteBatch;
         private Texture2D sparrowTexture;
         private Game1 game;
@@ -20,16 +22,16 @@ namespace FlockingSimulation{
         ///</summary>
         ///<param name="game)">Game1, game class of the game</param>
         ///<param name="sparrowListObj)">List<Sparrow> list of the sparrows</param>
-        public SparrowFlockSprite(Game1 game, List<Sparrow> sparrowListObj): base(game)
+        public SparrowFlockSprite(Game1 game, List<Sparrow> sparrowListObj) : base(game)
         {
             // TODO: Construct any child components here
-            this.game=game;
-            this.sparrowListObj=sparrowListObj;
+            this.game = game;
+            this.sparrowListObj = sparrowListObj;
         }
 
         ///<summary>Initialize()  is used to initialize</summary>
         public override void Initialize()
-        { 
+        {
             // TODO: Add your initialization logic here   
             base.Initialize();
         }
@@ -47,19 +49,20 @@ namespace FlockingSimulation{
         ///<summary>Update() updates the game</summary>
         ///<param name="gameTime)">GameTime of the game</param> 
         public override void Update(GameTime gameTime)
-        {  
+        {
             // TODO: Add your update logic here   
-          base.Update(gameTime);
+            base.Update(gameTime);
         }
 
         ///<summary>Draw() used to draw the sparrows to the game</summary>
         ///<param name="gameTime)">GameTime of the game</param>
         public override void Draw(GameTime gameTime)
-        { 
+        {
             spriteBatch.Begin();
-             foreach(var sparrow in sparrowListObj){
-            //spriteBatch.Draw(sparrowTexture, new Microsoft.Xna.Framework.Vector2(sparrow.Position.Vx, sparrow.Position.Vy), null, Color.White, sparrow.Rotation, new Microsoft.Xna.Framework.Vector2(sparrow.Velocity.Vx,sparrow.Velocity.Vy), 1, SpriteEffects.None, 0f);
-            spriteBatch.Draw(sparrowTexture, new Microsoft.Xna.Framework.Vector2(sparrow.Position.Vx, sparrow.Position.Vy), null, Color.White, sparrow.Rotation, new Microsoft.Xna.Framework.Vector2(originOfRotation,originOfRotation), 1, SpriteEffects.None, 0f);
+            foreach (var sparrow in sparrowListObj)
+            {
+                //spriteBatch.Draw(sparrowTexture, new Microsoft.Xna.Framework.Vector2(sparrow.Position.Vx, sparrow.Position.Vy), null, Color.White, sparrow.Rotation, new Microsoft.Xna.Framework.Vector2(sparrow.Velocity.Vx,sparrow.Velocity.Vy), 1, SpriteEffects.None, 0f);
+                spriteBatch.Draw(sparrowTexture, new Microsoft.Xna.Framework.Vector2(sparrow.Position.Vx, sparrow.Position.Vy), null, Color.White, sparrow.Rotation, new Microsoft.Xna.Framework.Vector2(originOfRotation, originOfRotation), 1, SpriteEffects.None, 0f);
             }
             spriteBatch.End();
 

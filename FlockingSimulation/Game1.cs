@@ -46,8 +46,8 @@ namespace FlockingSimulation
             _graphics.ApplyChanges();
 
             //instantiate the sprites
-            sparrowFlockSprite=new SparrowFlockSprite(this, world.SparrowListObj);
-            ravenSprite=new RavenSprite(this, world.RavenObj);
+            sparrowFlockSprite = new SparrowFlockSprite(this, world.SparrowListObj);
+            ravenSprite = new RavenSprite(this, world.RavenObj);
 
             //add the sprites to Game1’s components
             Components.Add(sparrowFlockSprite);
