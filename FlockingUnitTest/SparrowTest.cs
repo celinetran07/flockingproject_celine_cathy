@@ -138,7 +138,7 @@ namespace FlockingUnitTest
         }
 
         [TestMethod]
-        public void TestFleeRaven()
+        public void TestFleeRavenReturnsResultVector()
         {
             //Arrange 
             List<Sparrow> sparrows = new List<Sparrow>();
